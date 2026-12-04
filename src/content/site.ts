@@ -1,0 +1,578 @@
+// All page copy, in both languages. Facts come from the approved CV
+// (Personal-Port/cv/cv-en.html and cv-th.html): no client names, no internal
+// codes, no phone number. Edit the CV first, then mirror the change here.
+
+export type Lang = "en" | "th";
+
+export type DiagramKind = "mobile" | "design-system" | "line" | "agent" | "video-wall";
+
+export type Project = {
+  id: string;
+  diagram: DiagramKind;
+  status: "shipped" | "in-progress";
+  title: string;
+  role: string;
+  /** Headline result shown big on the card; omitted for work in progress. */
+  metric?: string;
+  metricLabel?: string;
+  summary: string;
+  points: string[];
+  tags: string[];
+};
+
+export type Job = {
+  role: string;
+  org: string;
+  mode: string;
+  period: string;
+  points: string[];
+};
+
+export type WayToWork = {
+  label: string;
+  title: string;
+  body: string;
+  points: string[];
+  note: string;
+  cta: "email" | "cv";
+  ctaLabel: string;
+};
+
+export type SiteContent = {
+  meta: { title: string; description: string };
+  nav: { work: string; method: string; ways: string; experience: string; contact: string };
+  ui: {
+    skipToContent: string;
+    switchLanguage: string;
+    switchLanguageLabel: string;
+    themeToggle: string;
+    statusInProgress: string;
+    details: string;
+    scroll: string;
+    architecture: string;
+    illustration: string;
+    backToTop: string;
+  };
+  hero: {
+    name: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    availability: string;
+    ctaCv: string;
+    ctaEmail: string;
+    ctaLinkedIn: string;
+    visualLabel: string;
+  };
+  intro: { heading: string; label: string; body: string; linkMethod: string; linkExperience: string };
+  stack: string[];
+  work: { title: string; note: string; projects: Project[] };
+  method: { label: string; statement: string; body: string; steps: { title: string; body: string }[] };
+  ways: { label: string; title: string; intro: string; cards: WayToWork[] };
+  experience: { title: string; jobs: Job[]; educationLabel: string; education: string };
+  skills: { title: string; groups: { name: string; items: string[] }[] };
+  closing: { before: string; after: string };
+  footer: {
+    title: string;
+    sub: string;
+    contactLabel: string;
+    cvLabel: string;
+    siteLabel: string;
+    cvEn: string;
+    cvTh: string;
+    built: string;
+    basedLabel: string;
+    basedValue: string;
+    localTime: string;
+  };
+  email: string;
+};
+
+const EMAIL = "thanaphant.dev@gmail.com";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/thanaphant-phetcharat";
+export const CV_EN = "/cv/Thanaphant-Phetcharat-CV-EN.pdf";
+export const CV_TH = "/cv/Thanaphant-Phetcharat-CV-TH.pdf";
+export const SITE_URL = "https://spikardolra.github.io";
+
+const stack = ["Go", "Node.js", "TypeScript", "React", "Next.js", "Vue", "Nuxt", "Flutter", "PostgreSQL", "Redis", "gRPC", "NATS", "Docker", "Kubernetes", "WebRTC", "Claude Code"];
+
+const skillGroups = {
+  backend: ["Go", "gin", "gRPC", "Node.js", "Bun", "Express", "Fastify", "Hono", "ElysiaJS", "NestJS", "REST APIs", "WebSocket", "NATS JetStream", "Clean architecture"],
+  frontend: ["React", "Next.js", "Vue.js", "Nuxt", "TypeScript", "Tailwind CSS", "MUI", "Zustand", "TanStack Query", "Storybook", "Three.js", "PWA", "Core Web Vitals"],
+  mobile: ["Flutter", "Dart", "Riverpod", "iOS", "Android", "React Native"],
+  database: ["PostgreSQL", "MySQL", "Redis", "Firebase"],
+  videoIot: ["WebRTC", "HLS", "CCTV / NVR / VMS", "Kafka", "InfluxDB", "Real-time dashboards"],
+  devops: ["Docker", "Kubernetes", "CI/CD", "GitLab CI", "GitHub Actions", "nginx", "Google Cloud Run", "Cloudflare"],
+  ai: ["Claude Code", "Cursor", "GitHub Copilot", "MCP", "AI agent workflows"],
+};
+
+const en: SiteContent = {
+  meta: {
+    title: "Thanaphant Phetcharat — Full Stack Developer",
+    description:
+      "Full stack developer with 5+ years building production web, mobile and backend systems in Go, Node.js, TypeScript, React, Vue and Flutter. Based in Chiang Mai, Thailand.",
+  },
+  nav: { work: "Work", method: "Method", ways: "Ways to work", experience: "Experience", contact: "Contact" },
+  ui: {
+    skipToContent: "Skip to content",
+    switchLanguage: "ไทย",
+    switchLanguageLabel: "อ่านเป็นภาษาไทย",
+    themeToggle: "Toggle dark mode",
+    statusInProgress: "In progress",
+    details: "Details",
+    scroll: "Scroll",
+    architecture: "How it fits together",
+    illustration: "illustrated screens, not screenshots",
+    backToTop: "Back to top",
+  },
+  hero: {
+    name: "Thanaphant Phetcharat",
+    eyebrow: "Thanaphant Phetcharat — Full Stack Developer",
+    title: "I build web, mobile and backend systems that run in production.",
+    lead: "Go and Node.js backends, React and Vue front ends, Flutter apps. Most recently, IoT and video-surveillance platforms for government clients.",
+    availability: "Remote or hybrid · on-site anywhere in Thailand by arrangement",
+    ctaCv: "Download CV",
+    ctaEmail: "Email me",
+    ctaLinkedIn: "LinkedIn",
+    visualLabel: "Illustration: a monitor showing a live video wall, and a phone showing the mobile app's live camera view",
+  },
+  intro: {
+    heading: "From spec to production, across the stack.",
+    label: "What I do",
+    body: "I'm a full stack developer with 5+ years of experience building production web, mobile and backend systems. I own features end to end — design, API contracts, testing, CI/CD and documentation — and I use AI coding tools every day inside a spec-first workflow.",
+    linkMethod: "How I work",
+    linkExperience: "Experience",
+  },
+  stack,
+  work: {
+    title: "Selected work",
+    note: "Client work is confidential. The screens below are illustrations, not screenshots, and show no client names.",
+    projects: [
+      {
+        id: "mobile",
+        diagram: "mobile",
+        status: "shipped",
+        title: "Government video platform — mobile app",
+        role: "Primary Flutter engineer",
+        metric: "5 → 1",
+        metricLabel: "stream starts per video",
+        summary:
+          "Officers watch live and recorded cameras, maps, events and AI search from their phones, with the same role-based access as the web app, on devices that may be shared.",
+        points: [
+          "Restructured the app in three days: one shared API client, Riverpod state, strict linting (124 issues to zero) and type-safe JSON models, which uncovered three hidden data bugs.",
+          "Built security into the design: no data leaks between users on shared devices, and deep links and in-app web pages only open approved destinations, each backed by tests.",
+          "Reused video players so each stream starts once instead of five times, and cut CI time for app changes from 19 to under 8 minutes.",
+        ],
+        tags: ["Flutter", "Dart", "Riverpod", "Go API", "CI/CD"],
+      },
+      {
+        id: "design-system",
+        diagram: "design-system",
+        status: "shipped",
+        title: "Design-system foundation for the web app",
+        role: "Author and implementer",
+        metric: "0",
+        metricLabel: "UI components importing app code",
+        summary:
+          "Colors lived in two places and UI components had started importing app code, so they couldn't be reused in other projects.",
+        points: [
+          "One token source now generates both the CSS variables and the MUI theme, with tests that stop them drifting apart.",
+          "Every UI component is documented in Storybook.",
+          "An automated test blocks UI components from importing app code, so the rule is enforced by CI instead of a document.",
+        ],
+        tags: ["React", "TypeScript", "MUI", "Tailwind CSS", "Storybook"],
+      },
+      {
+        id: "line",
+        diagram: "line",
+        status: "shipped",
+        title: "Case-tracking LINE Mini App",
+        role: "Prototype lead",
+        metric: "8",
+        metricLabel: "screen prototype, plus a PWA",
+        summary: "Citizens track their own cases and get notified when a case moves forward, without installing another app.",
+        points: [
+          "Designed the LINE Mini App flow (LIFF, Rich Menu, Flex Message) and delivered an 8-screen prototype and a PWA.",
+          "Planned the next phase: a backend-for-frontend, identity linking and a notification service.",
+          "Co-built the repository's safeguards: automated checks before work is marked done, and a commit hook that blocks secrets and Thai national ID numbers.",
+        ],
+        tags: ["LINE LIFF", "Messaging API", "PWA"],
+      },
+      {
+        id: "video-wall",
+        diagram: "video-wall",
+        status: "in-progress",
+        title: "Multi-stream video wall demo",
+        role: "Open-source lab project",
+        summary: "A public demo of the techniques I used on a live CCTV wall, using simulated streams instead of client cameras.",
+        points: [
+          "A cap on concurrent streams and low-resolution streams for small tiles.",
+          "Per-tile health status and a reconnect queue, so a network blip doesn't flood the server.",
+          "Clean teardown of every player, to avoid the memory leaks long-running walls suffer from.",
+        ],
+        tags: ["React", "TypeScript", "WebRTC"],
+      },
+      {
+        id: "agent",
+        diagram: "agent",
+        status: "in-progress",
+        title: "AI agent over video-platform events",
+        role: "Open-source lab project",
+        summary: "Ask questions about alarms and device events in plain language, and get daily summaries — built the way I'd ship it to a real client.",
+        points: [
+          "Retrieval over events with pgvector on PostgreSQL, and tool calling to a mock VMS API.",
+          "An evaluation harness, a token budget and audit logs for every AI action.",
+          "Go for the services, Python for the evaluation tooling, plus a small MCP server.",
+        ],
+        tags: ["Go", "Python", "PostgreSQL", "pgvector", "LLM", "MCP"],
+      },
+    ],
+  },
+  method: {
+    label: "How I work",
+    statement: "Spec first. Build with AI agents. Prove it's done.",
+    body: "AI coding tools are part of my daily work. What makes them useful is the process around them.",
+    steps: [
+      {
+        title: "Spec first",
+        body: "Every feature starts as a short design document with clear decisions and acceptance criteria, so anyone — or any AI agent — can build from it.",
+      },
+      {
+        title: "Build with AI agents",
+        body: "I implement against the spec with Claude Code, Cursor and Copilot, inside team guardrails such as MCP tools, custom skills and hooks.",
+      },
+      {
+        title: "Prove it's done",
+        body: "A change is done when its tests and automated checks pass, not when it looks finished. Decisions stay traceable from the document to the commit.",
+      },
+    ],
+  },
+  ways: {
+    label: "Ways to work",
+    title: "Two ways to work together.",
+    intro: "Bring me onto your team, or bring me in for a project with a clear scope.",
+    cards: [
+      {
+        label: "Full-time",
+        title: "A remote or hybrid role on your team.",
+        body: "Long-term ownership of web, mobile and backend features, from the first spec to production.",
+        points: ["Remote or hybrid", "On-site anywhere in Thailand by arrangement", "Web, mobile and backend"],
+        note: "Let's talk about the role",
+        cta: "email",
+        ctaLabel: "Email me",
+      },
+      {
+        label: "Contract",
+        title: "A 3–12 month project with a clear scope.",
+        body: "A mobile app, a web front end, a Go or Node.js service, or AI services wired into an existing product.",
+        points: ["3 to 12 months", "Remote first", "Spec, build and handover docs"],
+        note: "Scoped on a call",
+        cta: "cv",
+        ctaLabel: "Download CV",
+      },
+    ],
+  },
+  experience: {
+    title: "Experience",
+    jobs: [
+      {
+        role: "Full Stack Developer (Contract)",
+        org: "Thai software house · confidential government clients",
+        mode: "Remote",
+        period: "Jul 2026 – Dec 2026",
+        points: [
+          "Video management system: Go backend features, the web design system and the Flutter app as its primary engineer.",
+          "Integrated an AI video search engine into the web and mobile apps, from UX and permissions to production release.",
+          "Prototype lead for a case-tracking LINE Mini App.",
+        ],
+      },
+      {
+        role: "Frontend Developer",
+        org: "HYBIOT Co., Ltd.",
+        mode: "Remote",
+        period: "Jul 2025 – May 2026",
+        points: [
+          "Owned the browser side of a live CCTV video wall (React, WebRTC) and its real-time event layer.",
+          "Led the move from mixed UI libraries to one design system on MUI and Tailwind CSS.",
+          "Found and fixed a memory leak in long-running video walls.",
+        ],
+      },
+      {
+        role: "Frontend Developer / SEO Developer",
+        org: "PDKM Co., Ltd.",
+        mode: "",
+        period: "Aug 2021 – Apr 2025",
+        points: [
+          "Led the Nuxt 2 to Nuxt 3 migration of the Daywork product within three months.",
+          "Built a reusable Vue.js component library and improved Core Web Vitals.",
+          "Deployed to Google Cloud Run behind Cloudflare.",
+        ],
+      },
+    ],
+    educationLabel: "Education",
+    education: "B.Eng. in Computer Engineering · Rajamangala University of Technology Lanna, Chiang Mai · 2017 – 2021",
+  },
+  skills: {
+    title: "Skills",
+    groups: [
+      { name: "Backend", items: skillGroups.backend },
+      { name: "Frontend", items: skillGroups.frontend },
+      { name: "Mobile", items: skillGroups.mobile },
+      { name: "Database", items: skillGroups.database },
+      { name: "Video and IoT", items: skillGroups.videoIot },
+      { name: "DevOps", items: skillGroups.devops },
+      { name: "AI tools", items: skillGroups.ai },
+    ],
+  },
+  closing: { before: "From spec", after: "to production." },
+  footer: {
+    title: "Let's talk.",
+    sub: "I'd like to hear about your team and what you're building.",
+    contactLabel: "Contact",
+    cvLabel: "CV",
+    siteLabel: "Site",
+    cvEn: "English",
+    cvTh: "ภาษาไทย",
+    built: "Built with Next.js and Tailwind CSS.",
+    basedLabel: "Based in",
+    basedValue: "Chiang Mai, Thailand",
+    localTime: "local time",
+  },
+  email: EMAIL,
+};
+
+const th: SiteContent = {
+  meta: {
+    title: "ธนพันธ์ เพ็ชรรัตน์ — Full Stack Developer",
+    description:
+      "Full Stack Developer ประสบการณ์มากกว่า 5 ปี พัฒนาระบบที่ใช้งานจริงทั้งเว็บ แอปมือถือ และ backend ด้วย Go, Node.js, TypeScript, React, Vue และ Flutter อยู่ที่เชียงใหม่",
+  },
+  nav: { work: "ผลงาน", method: "วิธีทำงาน", ways: "รูปแบบงาน", experience: "ประสบการณ์", contact: "ติดต่อ" },
+  ui: {
+    skipToContent: "ข้ามไปที่เนื้อหา",
+    switchLanguage: "EN",
+    switchLanguageLabel: "Read in English",
+    themeToggle: "สลับโหมดมืด",
+    statusInProgress: "กำลังทำ",
+    details: "รายละเอียด",
+    scroll: "เลื่อนลง",
+    architecture: "โครงสร้างระบบ",
+    illustration: "หน้าจอจำลอง ไม่ใช่ภาพจริง",
+    backToTop: "กลับขึ้นด้านบน",
+  },
+  hero: {
+    name: "ธนพันธ์ เพ็ชรรัตน์",
+    eyebrow: "ธนพันธ์ เพ็ชรรัตน์ — Full Stack Developer",
+    title: "พัฒนาระบบเว็บ แอปมือถือ และ backend ที่ใช้งานจริง",
+    lead: "backend ด้วย Go และ Node.js หน้าเว็บด้วย React และ Vue แอปมือถือด้วย Flutter ช่วงหลังทำแพลตฟอร์ม IoT และระบบกล้องวงจรปิดให้หน่วยงานภาครัฐ",
+    availability: "Remote หรือ Hybrid · On-site ได้ทุกจังหวัดตามตกลง",
+    ctaCv: "ดาวน์โหลด CV",
+    ctaEmail: "ส่งอีเมล",
+    ctaLinkedIn: "LinkedIn",
+    visualLabel: "ภาพจำลอง: จอ monitor แสดง video wall กล้องวงจรปิดแบบ live และมือถือแสดงหน้าดูกล้องสดในแอป",
+  },
+  intro: {
+    heading: "ตั้งแต่ spec จนถึง production ครบทุกฝั่ง",
+    label: "สิ่งที่ทำ",
+    body: "Full Stack Developer ประสบการณ์มากกว่า 5 ปี พัฒนาระบบที่ใช้งานจริงทั้งเว็บ แอปมือถือ และ backend ดูแลฟีเจอร์ตั้งแต่ต้นจนจบ ทั้งออกแบบ กำหนด API เขียนเทสต์ วาง CI/CD และทำ documentation ใช้ AI coding tools ทุกวันโดยเขียน spec ก่อนลงมือ",
+    linkMethod: "วิธีทำงาน",
+    linkExperience: "ประสบการณ์",
+  },
+  stack,
+  work: {
+    title: "ผลงานที่คัดมา",
+    note: "งานของลูกค้าเป็นความลับ หน้าจอในส่วนนี้เป็นภาพจำลอง ไม่ใช่ภาพจริง และไม่มีชื่อลูกค้า",
+    projects: [
+      {
+        id: "mobile",
+        diagram: "mobile",
+        status: "shipped",
+        title: "แพลตฟอร์มวิดีโอของหน่วยงานรัฐ — แอปมือถือ",
+        role: "Flutter engineer หลัก",
+        metric: "5 → 1",
+        metricLabel: "ครั้งที่ stream เริ่มเล่นต่อวิดีโอ",
+        summary:
+          "เจ้าหน้าที่ดูกล้องสด ภาพย้อนหลัง แผนที่ เหตุการณ์ และค้นหาด้วย AI ได้จากมือถือ ด้วยสิทธิ์เท่ากับบนเว็บ บนเครื่องที่อาจใช้ร่วมกันหลายคน",
+        points: [
+          "ปรับโครงสร้างแอปใหม่ภายใน 3 วัน รวม API client ให้เหลือตัวเดียว ใช้ Riverpod จัดการ state เปิด lint แบบเข้มงวด (จาก 124 จุดเหลือ 0) และใช้ JSON model แบบ type-safe ทำให้เจอบั๊กข้อมูลที่ซ่อนอยู่ 3 จุด",
+          "ออกแบบความปลอดภัยไว้ในโครงสร้างแอป ข้อมูลไม่รั่วไปถึงผู้ใช้คนถัดไปบนเครื่องที่ใช้ร่วมกัน และ deep link กับหน้าเว็บในแอปเปิดได้เฉพาะปลายทางที่อนุญาต ทุกข้อมีเทสต์รองรับ",
+          "ใช้ video player ซ้ำ ให้แต่ละ stream เริ่มเล่นครั้งเดียวจากเดิม 5 ครั้ง และลดเวลา CI ของงานฝั่งแอปจาก 19 นาทีเหลือไม่ถึง 8 นาที",
+        ],
+        tags: ["Flutter", "Dart", "Riverpod", "Go API", "CI/CD"],
+      },
+      {
+        id: "design-system",
+        diagram: "design-system",
+        status: "shipped",
+        title: "Design system ของเว็บแอป",
+        role: "ออกแบบและลงมือทำเอง",
+        metric: "0",
+        metricLabel: "UI component ที่ import โค้ดของแอป",
+        summary: "สีอยู่สองที่ต้อง sync เอง และ UI component เริ่มไปผูกกับโค้ดของแอป ทำให้หยิบไปใช้กับโปรเจกต์อื่นไม่ได้",
+        points: [
+          "ใช้ design token ที่เดียวสร้างทั้ง CSS variable และ MUI theme พร้อมเทสต์กันไม่ให้สองฝั่งเพี้ยนกัน",
+          "ทำ documentation ของ UI component ทุกตัวไว้ใน Storybook",
+          "มี automated test กันไม่ให้ UI component ไป import โค้ดของแอป กติกาจึงถูกบังคับด้วย CI ไม่ใช่แค่เขียนไว้ในเอกสาร",
+        ],
+        tags: ["React", "TypeScript", "MUI", "Tailwind CSS", "Storybook"],
+      },
+      {
+        id: "line",
+        diagram: "line",
+        status: "shipped",
+        title: "LINE Mini App ติดตามคดี",
+        role: "Prototype Lead",
+        metric: "8",
+        metricLabel: "หน้าจอใน prototype พร้อม PWA",
+        summary: "ให้ประชาชนติดตามคดีของตัวเองและรับแจ้งเตือนเมื่อคดีคืบหน้า โดยไม่ต้องติดตั้งแอปเพิ่ม",
+        points: [
+          "ออกแบบ flow ของ LINE Mini App (LIFF, Rich Menu, Flex Message) ทำ prototype 8 หน้าจอและ PWA",
+          "วางแผนเฟสถัดไป ได้แก่ backend-for-frontend, การเชื่อมตัวตนผู้ใช้ และ notification service",
+          "ร่วมกับทีมวางระบบป้องกันให้ repo มี automated checks ก่อนถือว่างานเสร็จ และ commit hook ที่กันไม่ให้ secret หรือเลขบัตรประชาชนหลุดเข้า repo",
+        ],
+        tags: ["LINE LIFF", "Messaging API", "PWA"],
+      },
+      {
+        id: "video-wall",
+        diagram: "video-wall",
+        status: "in-progress",
+        title: "Demo video wall หลายกล้อง",
+        role: "โปรเจกต์ open-source",
+        summary: "demo สาธารณะของเทคนิคที่เคยใช้กับ video wall กล้องวงจรปิดแบบสด โดยใช้ stream จำลองแทนกล้องของลูกค้า",
+        points: [
+          "จำกัดจำนวน stream ที่เปิดพร้อมกัน และใช้ stream ความละเอียดต่ำกับช่องภาพเล็ก",
+          "แสดงสถานะของแต่ละช่อง และคุมคิวการเชื่อมต่อใหม่ ไม่ให้ทั้งหน้ายิงเข้า server พร้อมกันตอนเน็ตสะดุด",
+          "ปิด player ทุกตัวให้เรียบร้อย กัน memory leak ที่มักเกิดกับ video wall ที่เปิดทิ้งไว้นาน",
+        ],
+        tags: ["React", "TypeScript", "WebRTC"],
+      },
+      {
+        id: "agent",
+        diagram: "agent",
+        status: "in-progress",
+        title: "AI agent สำหรับข้อมูล event ของระบบวิดีโอ",
+        role: "โปรเจกต์ open-source",
+        summary: "ถามเรื่องการแจ้งเตือนและ event ของอุปกรณ์ด้วยภาษาธรรมดา และรับสรุปรายวัน ทำแบบเดียวกับที่จะส่งมอบให้ลูกค้าจริง",
+        points: [
+          "ค้นข้อมูล event ด้วย pgvector บน PostgreSQL และให้ AI เรียก tool ไปที่ VMS API จำลอง",
+          "มีชุด evaluation, token budget และ audit log ของทุก action ที่ AI ทำ",
+          "ใช้ Go กับ service หลัก Python กับเครื่องมือ evaluation และมี MCP server เล็กๆ",
+        ],
+        tags: ["Go", "Python", "PostgreSQL", "pgvector", "LLM", "MCP"],
+      },
+    ],
+  },
+  method: {
+    label: "วิธีทำงาน",
+    statement: "เขียน spec ก่อน พัฒนาร่วมกับ AI พิสูจน์ว่าเสร็จจริง",
+    body: "ใช้ AI coding tools ในงานทุกวัน แต่สิ่งที่ทำให้มันได้ผลคือกระบวนการรอบๆ",
+    steps: [
+      {
+        title: "เขียน spec ก่อน",
+        body: "ทุกฟีเจอร์เริ่มจาก design document สั้นๆ ที่มีการตัดสินใจและเกณฑ์ยอมรับชัดเจน ใครมาทำต่อหรือให้ AI agent ทำก็ทำตามได้",
+      },
+      {
+        title: "พัฒนาร่วมกับ AI agent",
+        body: "ลงมือตาม spec ด้วย Claude Code, Cursor และ Copilot ภายใต้ guardrail ของทีม เช่น MCP tools, custom skills และ hooks",
+      },
+      {
+        title: "พิสูจน์ว่าเสร็จจริง",
+        body: "งานจะถือว่าเสร็จเมื่อเทสต์และ automated checks ผ่าน ไม่ใช่แค่ดูเหมือนเสร็จ และย้อนดูได้เสมอว่าการตัดสินใจไหนมาจากเอกสารไหนไปถึง commit ไหน",
+      },
+    ],
+  },
+  ways: {
+    label: "รูปแบบงาน",
+    title: "ทำงานด้วยกันได้ 2 แบบ",
+    intro: "รับเข้าทีมเป็นงานประจำ หรือจ้างเป็นโปรเจกต์ที่มี scope ชัดเจน",
+    cards: [
+      {
+        label: "งานประจำ",
+        title: "เข้าร่วมทีมแบบ Remote หรือ Hybrid",
+        body: "ดูแลฟีเจอร์ทั้งเว็บ แอปมือถือ และ backend ระยะยาว ตั้งแต่ spec แรกจนขึ้น production",
+        points: ["Remote หรือ Hybrid", "On-site ได้ทุกจังหวัดตามตกลง", "เว็บ แอปมือถือ และ backend"],
+        note: "คุยรายละเอียดตำแหน่งกันได้",
+        cta: "email",
+        ctaLabel: "ส่งอีเมล",
+      },
+      {
+        label: "สัญญาจ้าง",
+        title: "โปรเจกต์ 3–12 เดือน ที่มี scope ชัดเจน",
+        body: "แอปมือถือ หน้าเว็บ service ด้วย Go หรือ Node.js หรือเชื่อมต่อ AI service เข้ากับระบบที่มีอยู่",
+        points: ["3 ถึง 12 เดือน", "Remote เป็นหลัก", "มี spec งาน และ documentation ส่งมอบ"],
+        note: "กำหนด scope กันในคอลแรก",
+        cta: "cv",
+        ctaLabel: "ดาวน์โหลด CV",
+      },
+    ],
+  },
+  experience: {
+    title: "ประสบการณ์",
+    jobs: [
+      {
+        role: "Full Stack Developer (สัญญาจ้าง)",
+        org: "Software house ในไทย · ลูกค้าภาครัฐ (ไม่เปิดเผยชื่อ)",
+        mode: "Remote",
+        period: "ก.ค. – ธ.ค. 2569",
+        points: [
+          "ระบบบริหารจัดการวิดีโอ: พัฒนาฟีเจอร์ backend ด้วย Go วาง design system ของเว็บ และเป็น engineer หลักของแอป Flutter",
+          "เชื่อมต่อ AI search engine สำหรับค้นหาวิดีโอเข้ากับเว็บและแอป ตั้งแต่ UX สิทธิ์การใช้งาน จนถึงการขึ้น production",
+          "Prototype Lead ของ LINE Mini App ติดตามคดี",
+        ],
+      },
+      {
+        role: "Frontend Developer",
+        org: "HYBIOT Co., Ltd.",
+        mode: "Remote",
+        period: "ก.ค. 2568 – พ.ค. 2569",
+        points: [
+          "รับผิดชอบฝั่ง browser ของ video wall กล้องวงจรปิดแบบสด (React, WebRTC) และส่วนรับ event แบบ real-time",
+          "นำทีมย้ายจาก UI library ที่ใช้ปนกันหลายตัวมาใช้ design system เดียวบน MUI และ Tailwind CSS",
+          "หาสาเหตุและแก้ memory leak ของ video wall ที่เปิดทิ้งไว้นาน",
+        ],
+      },
+      {
+        role: "Frontend Developer / SEO Developer",
+        org: "PDKM Co., Ltd.",
+        mode: "",
+        period: "ส.ค. 2564 – เม.ย. 2568",
+        points: [
+          "นำการย้ายจาก Nuxt 2 ไป Nuxt 3 ของผลิตภัณฑ์ Daywork จนเสร็จภายใน 3 เดือน",
+          "สร้างชุด UI component ด้วย Vue.js และปรับ Core Web Vitals ให้ดีขึ้น",
+          "deploy ขึ้น Google Cloud Run ผ่าน Cloudflare",
+        ],
+      },
+    ],
+    educationLabel: "การศึกษา",
+    education: "วิศวกรรมศาสตรบัณฑิต สาขาวิศวกรรมคอมพิวเตอร์ · มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา เชียงใหม่ · 2560 – 2564",
+  },
+  skills: {
+    title: "ทักษะ",
+    groups: [
+      { name: "Backend", items: skillGroups.backend },
+      { name: "Frontend", items: skillGroups.frontend },
+      { name: "Mobile", items: skillGroups.mobile },
+      { name: "ฐานข้อมูล", items: skillGroups.database },
+      { name: "วิดีโอและ IoT", items: skillGroups.videoIot },
+      { name: "DevOps", items: skillGroups.devops },
+      { name: "เครื่องมือ AI", items: skillGroups.ai },
+    ],
+  },
+  closing: { before: "จาก spec", after: "สู่ production" },
+  footer: {
+    title: "มาคุยกัน",
+    sub: "อยากฟังเรื่องทีมของคุณและสิ่งที่กำลังสร้างอยู่",
+    contactLabel: "ติดต่อ",
+    cvLabel: "CV",
+    siteLabel: "เว็บไซต์",
+    cvEn: "English",
+    cvTh: "ภาษาไทย",
+    built: "สร้างด้วย Next.js และ Tailwind CSS",
+    basedLabel: "ประจำอยู่ที่",
+    basedValue: "เชียงใหม่",
+    localTime: "เวลาท้องถิ่น",
+  },
+  email: EMAIL,
+};
+
+export const content: Record<Lang, SiteContent> = { en, th };

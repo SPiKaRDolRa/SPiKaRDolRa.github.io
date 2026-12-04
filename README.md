@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# spikardolra.github.io
 
-## Getting Started
+Personal landing page of Thanaphant Phetcharat, full stack developer.
+Live at <https://spikardolra.github.io> (English) and <https://spikardolra.github.io/th/> (Thai).
 
-First, run the development server:
+Built with Next.js (App Router, static export) and Tailwind CSS, deployed to GitHub Pages by GitHub Actions on every push to `main`.
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build   # static site in ./out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How it's put together
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/content/site.ts` — all copy in English and Thai. It mirrors the approved CV, so edit the CV first.
+- `src/app/(en)` and `src/app/(th)/th` — two root layouts, so each page is served with the right `<html lang>`.
+- `src/components/devices` — CSS device frames (phone, laptop, monitor) and the simulated screens shown in them. Every screen is an illustration with made-up content — never a client screenshot. Sizes are in `cqw`/`em`, so a frame scales like an image.
+- `src/components/illustrations` — architecture diagrams (shown under each project's Details) that follow the theme tokens.
+- `src/components/SmoothScroll.tsx` — Lenis smooth scrolling; off when the visitor prefers reduced motion.
+- `src/components/LinkButton.tsx` — every call to action: `primary` (solid pill, arrow disc turns LIVE green on hover), `secondary` (outline pill), `text` (link whose underline fills on hover). Small controls (language, theme, Details) use `.round-btn`; status chips are filled, not outlined, so they never look clickable. Styles under "Buttons" in `globals.css`.
+- `src/components/HeroBackground.tsx` — the hero's animated grainy gradient (`backgrounds/Grainient.tsx`, from React Bits, MIT + Commons Clause — keep its licence header). It loads as its own chunk after the page is up; colours come from `--hero-ramp` in `globals.css` (one list per theme), and `.hero-glow` is the still fallback. Reduced motion gets a still frame.
+- `src/app/globals.css` — theme tokens for light and dark mode. Dark mode follows the system, and the toggle remembers the visitor's choice.
+- `public/cv/` — web copies of the CV, without the phone number.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Notes
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Client work is confidential: projects are described without client names, screenshots or internal identifiers.
