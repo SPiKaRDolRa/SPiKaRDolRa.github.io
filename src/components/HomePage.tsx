@@ -1,6 +1,7 @@
 import { content, CV_EN, CV_TH, LINKEDIN_URL, type Lang, type Project, type SiteContent } from "@/content/site";
 import { HeroShowcase, ProjectShowcase } from "./devices/Showcase";
 import { HeroBackground } from "./HeroBackground";
+import { wrap } from "./layout";
 import { ProjectDiagram } from "./illustrations/ProjectDiagram";
 import { LocalTime } from "./LocalTime";
 import { LinkButton } from "./LinkButton";
@@ -8,9 +9,9 @@ import { Eyebrow, Words } from "./motion";
 import { RevealObserver } from "./RevealObserver";
 import { SmoothScroll } from "./SmoothScroll";
 import { ThemeToggle } from "./ThemeToggle";
+import { headerProps } from "./nav/headerProps";
+import { SiteHeader } from "./nav/SiteHeader";
 import { InlineTile, VideoMosaic } from "./VideoWall";
-
-const wrap = "mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-10";
 
 export function HomePage({ lang }: { lang: Lang }) {
   const c = content[lang];
@@ -18,10 +19,11 @@ export function HomePage({ lang }: { lang: Lang }) {
     <>
       <a
         href="#main"
-        className="sr-only z-50 rounded-full bg-accent px-4 py-2 font-medium text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-[70] rounded-full bg-accent px-4 py-2 font-medium text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         {c.ui.skipToContent}
       </a>
+      <SiteHeader {...headerProps(lang, { onHome: true, altHref: otherLang(lang).href })} />
       <Hero c={c} lang={lang} />
       <main id="main">
         <Intro c={c} />
@@ -45,45 +47,11 @@ function otherLang(lang: Lang) {
 }
 
 function Hero({ c, lang }: { c: SiteContent; lang: Lang }) {
-  const other = otherLang(lang);
-  const nav = [
-    ["#work", c.nav.work],
-    ["#method", c.nav.method],
-    ["#ways", c.nav.ways],
-    ["#experience", c.nav.experience],
-    ["#contact", c.nav.contact],
-  ] as const;
   return (
     <div id="top" className="hero-glow relative isolate flex min-h-[100svh] flex-col">
       <HeroBackground />
-      <header className={`${wrap} flex items-center gap-6 py-6`}>
-        <a href="#main" className="text-lg font-medium tracking-tight">
-          {c.hero.name}
-        </a>
-        <nav aria-label="Main" className="ml-auto hidden lg:block">
-          <ul className="flex items-center gap-8 text-[0.95rem] text-ink/75">
-            {nav.map(([href, label]) => (
-              <li key={href}>
-                <a href={href} className="link-wipe hover:text-ink">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="ml-auto flex items-center gap-2 lg:ml-6">
-          <a
-            href={other.href}
-            hrefLang={other.code}
-            lang={other.code}
-            aria-label={c.ui.switchLanguageLabel}
-            className="round-btn"
-          >
-            {c.ui.switchLanguage}
-          </a>
-          <ThemeToggle label={c.ui.themeToggle} />
-        </div>
-      </header>
+      {/* Room for the fixed site header. */}
+      <div aria-hidden className="h-[5.5rem] shrink-0" />
 
       <section className={`${wrap} grid flex-1 items-end gap-12 pb-12 pt-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-16`}>
         <div className="max-w-3xl">
@@ -415,8 +383,8 @@ function Closing({ c }: { c: SiteContent }) {
   );
 }
 
-function Footer({ c, lang }: { c: SiteContent; lang: Lang }) {
-  const other = otherLang(lang);
+export function Footer({ c, lang, altHref }: { c: SiteContent; lang: Lang; altHref?: string }) {
+  const other = { ...otherLang(lang), ...(altHref ? { href: altHref } : {}) };
   return (
     <footer id="contact" className="tone-dark grain">
       <div className={`${wrap} pt-24 sm:pt-32`}>
@@ -481,7 +449,7 @@ function Footer({ c, lang }: { c: SiteContent; lang: Lang }) {
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/10 py-6 text-sm text-white/45">
           <p>
-            © {new Date().getFullYear()} {c.hero.name} · {c.footer.built}
+            © {new Date().getFullYear()} {c.hero.name}
           </p>
           <a href="#top" className="group/top flex items-center gap-2 transition hover:text-white">
             {c.ui.backToTop}

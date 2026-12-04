@@ -5,10 +5,11 @@
 // The label slides up to a copy of itself; the arrow slips out the way it points and a copy slides back in.
 
 type Variant = "primary" | "secondary" | "text";
-type Icon = "right" | "down" | "external";
+type Icon = "right" | "left" | "down" | "external";
 
 const ARROWS: Record<Icon, string> = {
   right: "M5 12h14M13 6l6 6-6 6",
+  left: "M19 12H5M11 6l-6 6 6 6",
   down: "M12 5v14M6 13l6 6 6-6",
   external: "M7 17 17 7M8.5 7H17v8.5",
 };
@@ -40,6 +41,13 @@ export function LinkButton({
   className?: string;
 }) {
   const shown = icon ?? (download ? "down" : external ? "external" : "right");
+  // A "back" arrow leads the label; every other arrow follows it.
+  const arrow = (
+    <span aria-hidden className="btn-icon">
+      <Arrow icon={shown} />
+      <Arrow icon={shown} />
+    </span>
+  );
   return (
     <a
       href={href}
@@ -47,14 +55,12 @@ export function LinkButton({
       className={`btn btn-${variant} ${className}`}
       {...(external || download ? { target: "_blank", rel: external ? "noopener noreferrer" : "noopener" } : {})}
     >
+      {shown === "left" && arrow}
       <span className="slide">
         <span>{children}</span>
         <span aria-hidden>{children}</span>
       </span>
-      <span aria-hidden className="btn-icon">
-        <Arrow icon={shown} />
-        <Arrow icon={shown} />
-      </span>
+      {shown !== "left" && arrow}
     </a>
   );
 }

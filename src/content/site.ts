@@ -40,7 +40,32 @@ export type WayToWork = {
 
 export type SiteContent = {
   meta: { title: string; description: string };
-  nav: { work: string; method: string; ways: string; experience: string; contact: string };
+  nav: {
+    work: string;
+    projects: string;
+    method: string;
+    ways: string;
+    experience: string;
+    contact: string;
+    menu: string;
+    close: string;
+  };
+  /** Lab demos: the Projects menu and their pages under /projects/<slug>/. */
+  labs: {
+    label: string;
+    intro: string;
+    asideTitle: string;
+    status: string;
+    pageEyebrow: string;
+    comingSoonBody: string;
+    plannedLabel: string;
+    back: string;
+    allWork: string;
+    openDemo: string;
+    viewCode: string;
+    /** One short line per project id, for the menu cards. */
+    blurbs: Record<string, string>;
+  };
   ui: {
     skipToContent: string;
     switchLanguage: string;
@@ -80,7 +105,6 @@ export type SiteContent = {
     siteLabel: string;
     cvEn: string;
     cvTh: string;
-    built: string;
     basedLabel: string;
     basedValue: string;
     localTime: string;
@@ -112,7 +136,33 @@ const en: SiteContent = {
     description:
       "Full stack developer with 5+ years building production web, mobile and backend systems in Go, Node.js, TypeScript, React, Vue and Flutter. Based in Chiang Mai, Thailand.",
   },
-  nav: { work: "Work", method: "Method", ways: "Ways to work", experience: "Experience", contact: "Contact" },
+  nav: {
+    work: "Work",
+    projects: "Projects",
+    method: "Method",
+    ways: "Ways to work",
+    experience: "Experience",
+    contact: "Contact",
+    menu: "Menu",
+    close: "Close",
+  },
+  labs: {
+    label: "Lab projects",
+    intro: "Open-source demos I'm building in public. Each one will get a live demo and its own repo.",
+    asideTitle: "Built in public, one demo at a time.",
+    status: "Coming soon",
+    pageEyebrow: "Lab project",
+    comingSoonBody: "I'm building this demo now. Once it's live, this page will link to the demo and its source code on GitHub.",
+    plannedLabel: "What it will show",
+    back: "Back to home",
+    allWork: "See all work",
+    openDemo: "Open the live demo",
+    viewCode: "View the code",
+    blurbs: {
+      "video-wall": "A simulated CCTV wall with stream caps, a reconnect queue and clean teardown.",
+      agent: "Ask about alarms in plain language, with evals and audit logs.",
+    },
+  },
   ui: {
     skipToContent: "Skip to content",
     switchLanguage: "ไทย",
@@ -333,7 +383,6 @@ const en: SiteContent = {
     siteLabel: "Site",
     cvEn: "English",
     cvTh: "ภาษาไทย",
-    built: "Built with Next.js and Tailwind CSS.",
     basedLabel: "Based in",
     basedValue: "Chiang Mai, Thailand",
     localTime: "local time",
@@ -347,7 +396,33 @@ const th: SiteContent = {
     description:
       "Full Stack Developer ประสบการณ์มากกว่า 5 ปี พัฒนาระบบที่ใช้งานจริงทั้งเว็บ แอปมือถือ และ backend ด้วย Go, Node.js, TypeScript, React, Vue และ Flutter อยู่ที่เชียงใหม่",
   },
-  nav: { work: "ผลงาน", method: "วิธีทำงาน", ways: "รูปแบบงาน", experience: "ประสบการณ์", contact: "ติดต่อ" },
+  nav: {
+    work: "ผลงาน",
+    projects: "โปรเจกต์",
+    method: "วิธีทำงาน",
+    ways: "รูปแบบงาน",
+    experience: "ประสบการณ์",
+    contact: "ติดต่อ",
+    menu: "เมนู",
+    close: "ปิด",
+  },
+  labs: {
+    label: "โปรเจกต์ Lab",
+    intro: "Demo แบบ open source ที่กำลังสร้าง แต่ละตัวจะมี demo ให้ลองใช้และ repo ของตัวเอง",
+    asideTitle: "สร้างแบบเปิดเผย ทีละ demo",
+    status: "เร็วๆ นี้",
+    pageEyebrow: "โปรเจกต์ Lab",
+    comingSoonBody: "กำลังสร้าง demo นี้อยู่ เมื่อเปิดใช้งานแล้ว หน้านี้จะลิงก์ไปที่ demo และ source code บน GitHub",
+    plannedLabel: "สิ่งที่ demo นี้จะแสดง",
+    back: "กลับหน้าแรก",
+    allWork: "ดูผลงานทั้งหมด",
+    openDemo: "เปิด demo",
+    viewCode: "ดูโค้ด",
+    blurbs: {
+      "video-wall": "Video wall จำลอง จำกัดจำนวน stream มีคิว reconnect และปิด player ได้สะอาด",
+      agent: "ถามเรื่อง alarm ด้วยภาษาธรรมดา พร้อมชุด eval และ audit log",
+    },
+  },
   ui: {
     skipToContent: "ข้ามไปที่เนื้อหา",
     switchLanguage: "EN",
@@ -567,7 +642,6 @@ const th: SiteContent = {
     siteLabel: "เว็บไซต์",
     cvEn: "English",
     cvTh: "ภาษาไทย",
-    built: "สร้างด้วย Next.js และ Tailwind CSS",
     basedLabel: "ประจำอยู่ที่",
     basedValue: "เชียงใหม่",
     localTime: "เวลาท้องถิ่น",
@@ -576,3 +650,50 @@ const th: SiteContent = {
 };
 
 export const content: Record<Lang, SiteContent> = { en, th };
+
+export type LabProject = {
+  /** Matches a project id in work.projects (title, summary and points come from there). */
+  id: string;
+  slug: string;
+  /** Fill these in once the demo is published (e.g. its own GitHub Pages site); the page then links out. */
+  demoUrl?: string;
+  repoUrl?: string;
+};
+
+/** Lab demos, in menu order. Each gets a page at /projects/<slug>/ and /th/projects/<slug>/. */
+export const LAB_PROJECTS: LabProject[] = [
+  { id: "video-wall", slug: "video-wall" },
+  { id: "agent", slug: "ai-agent" },
+];
+
+export type LabItem = LabProject & {
+  num: string;
+  href: string;
+  title: string;
+  blurb: string;
+  summary: string;
+  points: string[];
+  tags: string[];
+  kind: DiagramKind;
+};
+
+export const homeHref = (lang: Lang) => (lang === "th" ? "/th/" : "/");
+
+export function labItems(lang: Lang): LabItem[] {
+  const c = content[lang];
+  return LAB_PROJECTS.map((lab, i) => {
+    const p = c.work.projects.find((x) => x.id === lab.id);
+    if (!p) throw new Error(`Lab project "${lab.id}" has no entry in work.projects`);
+    return {
+      ...lab,
+      num: String(i + 1).padStart(2, "0"),
+      href: `${homeHref(lang)}projects/${lab.slug}/`,
+      title: p.title,
+      blurb: c.labs.blurbs[lab.id] ?? p.summary,
+      summary: p.summary,
+      points: p.points,
+      tags: p.tags,
+      kind: p.diagram,
+    };
+  });
+}
