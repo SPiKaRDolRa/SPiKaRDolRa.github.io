@@ -72,6 +72,10 @@ export function InlineTile() {
     <span aria-hidden className="relative mx-[0.15em] inline-block h-[0.72em] w-[1.25em] translate-y-[0.06em] overflow-hidden rounded-[0.12em] align-baseline">
       <span className="tile-sweep absolute inset-0" style={{ background: SCENES[0] }} />
       <span className="absolute left-[0.08em] top-[0.08em] size-[0.12em] rounded-full bg-[#c6f36c]" />
+      {/* "md": the spec is a markdown file. Half the line's size, centred, lowercase even inside the uppercase line. */}
+      <span className="absolute inset-0 flex translate-y-[0.03em] items-center justify-center font-mono text-[0.5em] font-semibold normal-case leading-none tracking-normal text-[#c6f36c]">
+        md
+      </span>
     </span>
   );
 }
