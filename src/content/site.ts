@@ -4,7 +4,7 @@
 
 export type Lang = "en" | "th";
 
-export type DiagramKind = "mobile" | "design-system" | "line" | "agent" | "video-wall";
+export type DiagramKind = "mobile" | "design-system" | "line" | "agent" | "video-wall" | "job-board" | "employer" | "hr-admin";
 
 export type Project = {
   id: string;
@@ -18,6 +18,12 @@ export type Project = {
   summary: string;
   points: string[];
   tags: string[];
+  /** Spans both columns of the work grid. */
+  featured?: boolean;
+  /** A public site to visit (shown instead of a metric). */
+  link?: { href: string; label: string };
+  /** Short label when there is no metric or link, e.g. "Internal tool". */
+  badge?: string;
 };
 
 export type Job = {
@@ -77,6 +83,8 @@ export type SiteContent = {
     architecture: string;
     illustration: string;
     backToTop: string;
+    /** Under a live-site link: the site may have moved on since the work was done. */
+    liveSiteNote: string;
   };
   hero: {
     name: string;
@@ -174,6 +182,7 @@ const en: SiteContent = {
     architecture: "How it fits together",
     illustration: "illustrated screens, not screenshots",
     backToTop: "Back to top",
+    liveSiteNote: "Live site · my work runs to 2025",
   },
   hero: {
     name: "Thanaphant Phetcharat",
@@ -201,19 +210,49 @@ const en: SiteContent = {
       {
         id: "mobile",
         diagram: "mobile",
+        featured: true,
         status: "shipped",
         title: "Government video platform — mobile app",
-        role: "Primary Flutter engineer",
+        role: "Sole owner of the mobile app · core contributor to the web app",
         metric: "5 → 1",
         metricLabel: "stream starts per video",
         summary:
           "Officers watch live and recorded cameras, maps, events and AI search from their phones, with the same role-based access as the web app, on devices that may be shared.",
         points: [
+          "The team's only Flutter engineer: I owned the mobile app and wrote most of its code and tests, while also building the full web app with the rest of the team.",
           "Restructured the app in three days: one shared API client, Riverpod state, strict linting (124 issues to zero) and type-safe JSON models, which uncovered three hidden data bugs.",
           "Built security into the design: no data leaks between users on shared devices, and deep links and in-app web pages only open approved destinations, each backed by tests.",
           "Reused video players so each stream starts once instead of five times, and cut CI time for app changes from 19 to under 8 minutes.",
         ],
         tags: ["Flutter", "Dart", "Riverpod", "Go API", "CI/CD"],
+      },
+      {
+        id: "video-wall",
+        diagram: "video-wall",
+        status: "in-progress",
+        title: "Multi-stream video wall demo",
+        role: "Open-source lab project",
+        summary: "A public demo of the techniques I used on a live CCTV wall, using simulated streams instead of client cameras.",
+        points: [
+          "A cap on concurrent streams and low-resolution streams for small tiles.",
+          "Per-tile health status and a reconnect queue, so a network blip doesn't flood the server.",
+          "Clean teardown of every player, to avoid the memory leaks long-running walls suffer from.",
+        ],
+        tags: ["React", "TypeScript", "WebRTC"],
+      },
+      {
+        id: "agent",
+        diagram: "agent",
+        status: "in-progress",
+        title: "AI agent over video-platform events",
+        role: "Open-source lab project",
+        summary: "Ask questions about alarms and device events in plain language, and get daily summaries — built the way I'd ship it to a real client.",
+        points: [
+          "Retrieval over events with pgvector on PostgreSQL, and tool calling to a mock VMS API.",
+          "An evaluation harness, a token budget and audit logs for every AI action.",
+          "Go for the services, Python for the evaluation tooling, plus a small MCP server.",
+        ],
+        tags: ["Go", "Python", "PostgreSQL", "pgvector", "LLM", "MCP"],
       },
       {
         id: "design-system",
@@ -249,32 +288,53 @@ const en: SiteContent = {
         tags: ["LINE LIFF", "Messaging API", "PWA"],
       },
       {
-        id: "video-wall",
-        diagram: "video-wall",
-        status: "in-progress",
-        title: "Multi-stream video wall demo",
-        role: "Open-source lab project",
-        summary: "A public demo of the techniques I used on a live CCTV wall, using simulated streams instead of client cameras.",
+        id: "daywork-web",
+        diagram: "job-board",
+        status: "shipped",
+        featured: true,
+        title: "Daywork — part-time job board and company website",
+        role: "Frontend developer · PDKM · 2021–2025",
+        link: { href: "https://daywork.co/", label: "daywork.co" },
+        summary:
+          "Daywork's main website: SEO landing pages that bring in job seekers, and a job board where they search and apply for part-time work.",
         points: [
-          "A cap on concurrent streams and low-resolution streams for small tiles.",
-          "Per-tile health status and a reconnect queue, so a network blip doesn't flood the server.",
-          "Clean teardown of every player, to avoid the memory leaks long-running walls suffer from.",
+          "Set up the Nuxt and TypeScript front end, then led its move from Nuxt 2 to Nuxt 3 (Composition API, Pinia, Vite) within three months.",
+          "Landing and job pages built for search, with fast page loads and strong Core Web Vitals on mobile.",
+          "Job search and apply flows on the Go and PostgreSQL API, using contracts I co-designed with the backend team.",
+          "A shared library of Vue components, reused across Daywork's web products.",
         ],
-        tags: ["React", "TypeScript", "WebRTC"],
+        tags: ["Nuxt", "Vue.js", "TypeScript", "SEO", "Core Web Vitals", "Cloud Run", "Cloudflare"],
       },
       {
-        id: "agent",
-        diagram: "agent",
-        status: "in-progress",
-        title: "AI agent over video-platform events",
-        role: "Open-source lab project",
-        summary: "Ask questions about alarms and device events in plain language, and get daily summaries — built the way I'd ship it to a real client.",
+        id: "daywork-jobpost",
+        diagram: "employer",
+        status: "shipped",
+        title: "Daywork Jobpost — job posting for employers",
+        role: "Frontend developer · PDKM",
+        link: { href: "https://daywork.co/jobpost", label: "daywork.co/jobpost" },
+        summary: "The employer side of Daywork: businesses post part-time jobs and manage their listings.",
         points: [
-          "Retrieval over events with pgvector on PostgreSQL, and tool calling to a mock VMS API.",
-          "An evaluation harness, a token budget and audit logs for every AI action.",
-          "Go for the services, Python for the evaluation tooling, plus a small MCP server.",
+          "Set up and built the employer web app in Nuxt and TypeScript.",
+          "Flows to write a job post and manage it once it's live.",
+          "Built on the same component library and Go API as the job board, so employers and job seekers see the same jobs.",
         ],
-        tags: ["Go", "Python", "PostgreSQL", "pgvector", "LLM", "MCP"],
+        tags: ["Nuxt", "Vue.js", "TypeScript", "REST API"],
+      },
+      {
+        id: "daywork-admin",
+        diagram: "hr-admin",
+        status: "shipped",
+        title: "Daywork admin — HR operations console",
+        role: "Frontend developer · PDKM",
+        badge: "Internal tool",
+        summary:
+          "The internal system Daywork's team uses to run the platform: it connects job seekers with employers and tracks the work done through it. Workers use a Flutter app, built by another team, on the same data.",
+        points: [
+          "Attendance review: clock-in and clock-out records and hours worked for every shift.",
+          "Work schedules for the people placed with each employer.",
+          "Real-time chat with applicants and workers on Firebase Realtime Database, from the web chat to the TypeScript and Go code that connects it to the platform.",
+        ],
+        tags: ["Nuxt", "Vue.js", "TypeScript", "Firebase Realtime Database", "Go"],
       },
     ],
   },
@@ -434,6 +494,7 @@ const th: SiteContent = {
     architecture: "โครงสร้างระบบ",
     illustration: "หน้าจอจำลอง ไม่ใช่ภาพจริง",
     backToTop: "กลับขึ้นด้านบน",
+    liveSiteNote: "เว็บจริง · ส่วนที่ผมทำถึงปี 2568",
   },
   hero: {
     name: "ธนพันธ์ เพ็ชรรัตน์",
@@ -461,19 +522,49 @@ const th: SiteContent = {
       {
         id: "mobile",
         diagram: "mobile",
+        featured: true,
         status: "shipped",
         title: "แพลตฟอร์มวิดีโอของหน่วยงานรัฐ — แอปมือถือ",
-        role: "Flutter engineer หลัก",
+        role: "เจ้าของแอปมือถือคนเดียว · ร่วมพัฒนาเว็บแอปกับทีม",
         metric: "5 → 1",
         metricLabel: "ครั้งที่ stream เริ่มเล่นต่อวิดีโอ",
         summary:
           "เจ้าหน้าที่ดูกล้องสด ภาพย้อนหลัง แผนที่ เหตุการณ์ และค้นหาด้วย AI ได้จากมือถือ ด้วยสิทธิ์เท่ากับบนเว็บ บนเครื่องที่อาจใช้ร่วมกันหลายคน",
         points: [
+          "เป็น Flutter engineer คนเดียวของทีม รับผิดชอบแอปมือถือและเขียนโค้ดกับเทสต์ส่วนใหญ่ของแอป ขณะเดียวกันก็ร่วมพัฒนาเว็บแอปเต็มระบบกับทีม",
           "ปรับโครงสร้างแอปใหม่ภายใน 3 วัน รวม API client ให้เหลือตัวเดียว ใช้ Riverpod จัดการ state เปิด lint แบบเข้มงวด (จาก 124 จุดเหลือ 0) และใช้ JSON model แบบ type-safe ทำให้เจอบั๊กข้อมูลที่ซ่อนอยู่ 3 จุด",
           "ออกแบบความปลอดภัยไว้ในโครงสร้างแอป ข้อมูลไม่รั่วไปถึงผู้ใช้คนถัดไปบนเครื่องที่ใช้ร่วมกัน และ deep link กับหน้าเว็บในแอปเปิดได้เฉพาะปลายทางที่อนุญาต ทุกข้อมีเทสต์รองรับ",
           "ใช้ video player ซ้ำ ให้แต่ละ stream เริ่มเล่นครั้งเดียวจากเดิม 5 ครั้ง และลดเวลา CI ของงานฝั่งแอปจาก 19 นาทีเหลือไม่ถึง 8 นาที",
         ],
         tags: ["Flutter", "Dart", "Riverpod", "Go API", "CI/CD"],
+      },
+      {
+        id: "video-wall",
+        diagram: "video-wall",
+        status: "in-progress",
+        title: "Demo video wall หลายกล้อง",
+        role: "โปรเจกต์ open-source",
+        summary: "demo สาธารณะของเทคนิคที่เคยใช้กับ video wall กล้องวงจรปิดแบบสด โดยใช้ stream จำลองแทนกล้องของลูกค้า",
+        points: [
+          "จำกัดจำนวน stream ที่เปิดพร้อมกัน และใช้ stream ความละเอียดต่ำกับช่องภาพเล็ก",
+          "แสดงสถานะของแต่ละช่อง และคุมคิวการเชื่อมต่อใหม่ ไม่ให้ทั้งหน้ายิงเข้า server พร้อมกันตอนเน็ตสะดุด",
+          "ปิด player ทุกตัวให้เรียบร้อย กัน memory leak ที่มักเกิดกับ video wall ที่เปิดทิ้งไว้นาน",
+        ],
+        tags: ["React", "TypeScript", "WebRTC"],
+      },
+      {
+        id: "agent",
+        diagram: "agent",
+        status: "in-progress",
+        title: "AI agent สำหรับข้อมูล event ของระบบวิดีโอ",
+        role: "โปรเจกต์ open-source",
+        summary: "ถามเรื่องการแจ้งเตือนและ event ของอุปกรณ์ด้วยภาษาธรรมดา และรับสรุปรายวัน ทำแบบเดียวกับที่จะส่งมอบให้ลูกค้าจริง",
+        points: [
+          "ค้นข้อมูล event ด้วย pgvector บน PostgreSQL และให้ AI เรียก tool ไปที่ VMS API จำลอง",
+          "มีชุด evaluation, token budget และ audit log ของทุก action ที่ AI ทำ",
+          "ใช้ Go กับ service หลัก Python กับเครื่องมือ evaluation และมี MCP server เล็กๆ",
+        ],
+        tags: ["Go", "Python", "PostgreSQL", "pgvector", "LLM", "MCP"],
       },
       {
         id: "design-system",
@@ -508,32 +599,52 @@ const th: SiteContent = {
         tags: ["LINE LIFF", "Messaging API", "PWA"],
       },
       {
-        id: "video-wall",
-        diagram: "video-wall",
-        status: "in-progress",
-        title: "Demo video wall หลายกล้อง",
-        role: "โปรเจกต์ open-source",
-        summary: "demo สาธารณะของเทคนิคที่เคยใช้กับ video wall กล้องวงจรปิดแบบสด โดยใช้ stream จำลองแทนกล้องของลูกค้า",
+        id: "daywork-web",
+        diagram: "job-board",
+        status: "shipped",
+        featured: true,
+        title: "Daywork — job board งาน part-time และเว็บหลักของบริษัท",
+        role: "Frontend developer · PDKM · 2564–2568",
+        link: { href: "https://daywork.co/", label: "daywork.co" },
+        summary: "เว็บหลักของ Daywork มีทั้ง landing page ที่ทำ SEO เพื่อดึงคนหางาน และ job board ให้ค้นหาและสมัครงาน part-time",
         points: [
-          "จำกัดจำนวน stream ที่เปิดพร้อมกัน และใช้ stream ความละเอียดต่ำกับช่องภาพเล็ก",
-          "แสดงสถานะของแต่ละช่อง และคุมคิวการเชื่อมต่อใหม่ ไม่ให้ทั้งหน้ายิงเข้า server พร้อมกันตอนเน็ตสะดุด",
-          "ปิด player ทุกตัวให้เรียบร้อย กัน memory leak ที่มักเกิดกับ video wall ที่เปิดทิ้งไว้นาน",
+          "ขึ้นโปรเจกต์หน้าเว็บด้วย Nuxt และ TypeScript แล้วนำการย้ายจาก Nuxt 2 ไป Nuxt 3 (Composition API, Pinia, Vite) จนเสร็จภายใน 3 เดือน",
+          "หน้า landing และหน้างานที่ออกแบบมาเพื่อ SEO โหลดเร็ว และได้คะแนน Core Web Vitals บนมือถือในเกณฑ์ดี",
+          "ระบบค้นหาและสมัครงานบน API ของ Go และ PostgreSQL ตาม API contract ที่ร่วมออกแบบกับทีม backend",
+          "ชุด Vue component ที่ใช้ร่วมกันในเว็บทุกตัวของ Daywork",
         ],
-        tags: ["React", "TypeScript", "WebRTC"],
+        tags: ["Nuxt", "Vue.js", "TypeScript", "SEO", "Core Web Vitals", "Cloud Run", "Cloudflare"],
       },
       {
-        id: "agent",
-        diagram: "agent",
-        status: "in-progress",
-        title: "AI agent สำหรับข้อมูล event ของระบบวิดีโอ",
-        role: "โปรเจกต์ open-source",
-        summary: "ถามเรื่องการแจ้งเตือนและ event ของอุปกรณ์ด้วยภาษาธรรมดา และรับสรุปรายวัน ทำแบบเดียวกับที่จะส่งมอบให้ลูกค้าจริง",
+        id: "daywork-jobpost",
+        diagram: "employer",
+        status: "shipped",
+        title: "Daywork Jobpost — ระบบประกาศงานสำหรับผู้ว่าจ้าง",
+        role: "Frontend developer · PDKM",
+        link: { href: "https://daywork.co/jobpost", label: "daywork.co/jobpost" },
+        summary: "ฝั่งผู้ว่าจ้างของ Daywork ให้ธุรกิจประกาศรับสมัครงาน part-time และจัดการประกาศของตัวเอง",
         points: [
-          "ค้นข้อมูล event ด้วย pgvector บน PostgreSQL และให้ AI เรียก tool ไปที่ VMS API จำลอง",
-          "มีชุด evaluation, token budget และ audit log ของทุก action ที่ AI ทำ",
-          "ใช้ Go กับ service หลัก Python กับเครื่องมือ evaluation และมี MCP server เล็กๆ",
+          "ขึ้นโปรเจกต์และพัฒนาเว็บแอปฝั่งผู้ว่าจ้างด้วย Nuxt และ TypeScript",
+          "ขั้นตอนสร้างประกาศงานและจัดการประกาศหลังเผยแพร่",
+          "ใช้ชุด component และ Go API เดียวกับ job board ผู้ว่าจ้างและคนหางานจึงเห็นข้อมูลงานชุดเดียวกัน",
         ],
-        tags: ["Go", "Python", "PostgreSQL", "pgvector", "LLM", "MCP"],
+        tags: ["Nuxt", "Vue.js", "TypeScript", "REST API"],
+      },
+      {
+        id: "daywork-admin",
+        diagram: "hr-admin",
+        status: "shipped",
+        title: "Daywork admin — ระบบจัดการ HR ภายใน",
+        role: "Frontend developer · PDKM",
+        badge: "ใช้ภายใน",
+        summary:
+          "ระบบภายในที่ทีม Daywork ใช้ดูแลแพลตฟอร์ม เชื่อมคนหางานกับผู้ว่าจ้าง และติดตามการทำงานที่เกิดขึ้นผ่านแพลตฟอร์ม ส่วนผู้ทำงานใช้แอป Flutter ที่ทีมอื่นพัฒนา บนข้อมูลชุดเดียวกัน",
+        points: [
+          "ตรวจสอบการเข้า-ออกงานและชั่วโมงทำงานของทุกกะ",
+          "ตารางงานของผู้ทำงานที่ไปทำงานกับผู้ว่าจ้างแต่ละราย",
+          "แชท realtime กับผู้สมัครและผู้ทำงานบน Firebase Realtime Database ตั้งแต่หน้าแชทบนเว็บ ไปจนถึงโค้ด TypeScript และ Go ที่เชื่อมแชทเข้ากับแพลตฟอร์ม",
+        ],
+        tags: ["Nuxt", "Vue.js", "TypeScript", "Firebase Realtime Database", "Go"],
       },
     ],
   },

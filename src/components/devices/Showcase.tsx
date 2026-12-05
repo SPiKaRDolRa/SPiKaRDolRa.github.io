@@ -1,6 +1,7 @@
 import type { DiagramKind } from "@/content/site";
 import { Laptop, Monitor, Phone } from "./Devices";
 import { AgentScreen, DesignSystemScreen, WallDemoScreen, WallScreen } from "./DesktopScreens";
+import { AdminConsoleScreen, JobBoardPhoneScreen, JobBoardScreen, JobpostScreen } from "./DayworkScreens";
 import { LiffCaseScreen, LineChatScreen, PhoneCamerasScreen, PhoneLiveScreen, PhoneMapScreen } from "./PhoneScreens";
 
 // Device compositions: the hero shot and one "product shot" per project card.
@@ -61,6 +62,33 @@ export function ProjectShowcase({ kind, label }: { kind: DiagramKind; label: str
           <Laptop className="w-[84%]">
             <AgentScreen />
           </Laptop>
+        </div>
+      );
+    case "job-board":
+      return (
+        <div role="img" aria-label={label} className="relative flex h-full w-full items-center justify-center pt-[2%]">
+          <Laptop className="w-[78%] md:w-[60%]">
+            <JobBoardScreen />
+          </Laptop>
+          <Phone ui="light" className="float-y absolute bottom-[7%] right-[4%] w-[19%] md:right-[12%] md:w-[13%]">
+            <JobBoardPhoneScreen />
+          </Phone>
+        </div>
+      );
+    case "employer":
+      return (
+        <div role="img" aria-label={label} className="flex h-full w-full items-center justify-center">
+          <Laptop className="w-[84%]">
+            <JobpostScreen />
+          </Laptop>
+        </div>
+      );
+    case "hr-admin":
+      return (
+        <div role="img" aria-label={label} className="flex h-full w-full items-center justify-center pt-[3%]">
+          <Monitor className="w-[76%]">
+            <AdminConsoleScreen />
+          </Monitor>
         </div>
       );
     case "video-wall":

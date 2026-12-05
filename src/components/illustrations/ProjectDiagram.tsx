@@ -275,6 +275,38 @@ function VideoWallDiagram({ label }: { label: string }) {
   );
 }
 
+type DayworkApp = "job-board" | "employer" | "hr-admin";
+
+/** The Daywork platform as one picture; the card's own product is outlined in green. */
+function DayworkDiagram({ label, focus }: { label: string; focus: DayworkApp }) {
+  const id = `dg-daywork-${focus}`;
+  const apps: { key: DayworkApp; x: number; label: string; sub: string }[] = [
+    { key: "job-board", x: 8, label: "Job board", sub: "daywork.co" },
+    { key: "employer", x: 124, label: "Jobpost", sub: "for employers" },
+    { key: "hr-admin", x: 240, label: "Admin console", sub: "Daywork team" },
+  ];
+  return (
+    <Frame id={id} label={label}>
+      {apps.map((a) => (
+        <Box key={a.key} x={a.x} y={8} w={112} h={42} label={a.label} sub={a.sub} tone={a.key === focus ? "accent" : "plain"} />
+      ))}
+      <Arrow d="M64 50 L92 98" id={id} />
+      <Arrow d="M180 50 L162 98" id={id} />
+      <Arrow d="M276 50 L212 100" id={id} />
+      <Arrow d="M302 50 L298 98" id={id} />
+      <Box x={40} y={100} w={170} h={42} label="Go API + PostgreSQL" sub="backend team" tone="brand" gradientId={`${id}-brand`} />
+      <Box x={228} y={100} w={124} h={42} label="Firebase RTDB" sub="real-time chat" tone={focus === "hr-admin" ? "accent" : "plain"} />
+      <Box x={40} y={172} w={170} h={38} label="Cloud Run + Cloudflare" sub="hosting for the web apps" tone="dashed" />
+      <Box x={228} y={172} w={124} h={38} label="Worker app" sub="Flutter · another team" tone="dashed" />
+      <Arrow d="M290 172 L290 146" id={id} />
+      <Arrow d="M228 184 L208 146" id={id} dashed />
+      <text x="180" y="226" textAnchor="middle" fontSize="9.5" className="fill-muted">
+        Nuxt + TypeScript web apps · one shared Vue component library
+      </text>
+    </Frame>
+  );
+}
+
 export function ProjectDiagram({ kind, label }: { kind: DiagramKind; label: string }) {
   switch (kind) {
     case "mobile":
@@ -287,5 +319,9 @@ export function ProjectDiagram({ kind, label }: { kind: DiagramKind; label: stri
       return <AgentDiagram label={label} />;
     case "video-wall":
       return <VideoWallDiagram label={label} />;
+    case "job-board":
+    case "employer":
+    case "hr-admin":
+      return <DayworkDiagram label={label} focus={kind} />;
   }
 }

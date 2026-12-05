@@ -143,17 +143,30 @@ function ProjectCard({ p, c, featured }: { p: Project; c: SiteContent; featured?
           <ProjectShowcase kind={p.diagram} label={`${p.title} — ${c.ui.illustration}`} />
         </div>
       </div>
-      <div className="mt-5 flex items-start justify-between gap-6">
+      {/* On phones the metric / link / status drops below the title so neither gets squeezed. */}
+      <div className="mt-5 flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h3 className="text-xl font-medium tracking-tight sm:text-2xl">{p.title}</h3>
           <p className="mt-1 text-muted">{p.role}</p>
         </div>
-        <div className="shrink-0 text-right">
+        <div className="sm:shrink-0 sm:text-right">
           {p.metric ? (
             <>
               <p className="text-2xl font-medium tracking-tight sm:text-3xl">{p.metric}</p>
               <p className="mt-1 max-w-[14rem] text-sm text-muted">{p.metricLabel}</p>
             </>
+          ) : p.link ? (
+            <>
+              <LinkButton href={p.link.href} external>
+                {p.link.label}
+              </LinkButton>
+              <p className="mt-2 max-w-[15rem] text-sm text-muted">{c.ui.liveSiteNote}</p>
+            </>
+          ) : p.badge ? (
+            <p className="inline-flex items-center gap-2 rounded-full bg-surface-2 px-3 py-1 text-sm">
+              <span className="size-1.5 rounded-full bg-muted" />
+              {p.badge}
+            </p>
           ) : (
             <p className="inline-flex items-center gap-2 rounded-full bg-surface-2 px-3 py-1 text-sm">
               <span className="animate-blink size-1.5 rounded-full bg-amber" />
@@ -201,7 +214,6 @@ function ProjectCard({ p, c, featured }: { p: Project; c: SiteContent; featured?
 }
 
 function Work({ c }: { c: SiteContent }) {
-  const [first, ...rest] = c.work.projects;
   return (
     <section aria-labelledby="work" className={`${wrap} py-24 sm:py-32`}>
       <div className="flex flex-wrap items-end justify-between gap-6">
@@ -211,9 +223,8 @@ function Work({ c }: { c: SiteContent }) {
         <p className="max-w-sm text-muted">{c.work.note}</p>
       </div>
       <div className="mt-14 grid gap-x-6 gap-y-16 md:grid-cols-2">
-        <ProjectCard p={first} c={c} featured />
-        {rest.map((p) => (
-          <ProjectCard key={p.id} p={p} c={c} />
+        {c.work.projects.map((p) => (
+          <ProjectCard key={p.id} p={p} c={c} featured={p.featured} />
         ))}
       </div>
     </section>

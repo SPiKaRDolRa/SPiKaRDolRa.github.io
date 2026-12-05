@@ -175,6 +175,12 @@ const PATHS: Record<string, string> = {
   chevron: "M6 9l6 6 6-6",
   keyboard: "M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10",
   shield: "M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z M9 12l2 2 4-4",
+  clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
+  calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  chat: "M4 5h16v11H9l-5 4z",
+  users: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6 6 0 0 1 3.5 6",
+  briefcase: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
+  home: "M4 11 12 4l8 7v9H4z",
 };
 
 export function Ico({ name, className = "size-[1em]", strokeWidth = 1.9 }: { name: keyof typeof PATHS; className?: string; strokeWidth?: number }) {
