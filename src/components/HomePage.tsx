@@ -1,4 +1,5 @@
 import { content, CV_EN, CV_TH, LINKEDIN_URL, type Lang, type Project, type SiteContent } from "@/content/site";
+import { homeJsonLd, jsonLdScript } from "@/lib/metadata";
 import { HeroShowcase, ProjectShowcase } from "./devices/Showcase";
 import { HeroBackground } from "./HeroBackground";
 import { wrap } from "./layout";
@@ -17,6 +18,7 @@ export function HomePage({ lang }: { lang: Lang }) {
   const c = content[lang];
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(homeJsonLd(lang)) }} />
       <a
         href="#main"
         className="sr-only z-[70] rounded-full bg-accent px-4 py-2 font-medium text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

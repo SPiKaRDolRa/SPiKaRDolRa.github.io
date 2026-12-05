@@ -27,6 +27,17 @@ npm run build   # static site in ./out
 - `src/components/HeroBackground.tsx` — the hero's animated grainy gradient (`backgrounds/Grainient.tsx`, from React Bits, MIT + Commons Clause — keep its licence header). It loads as its own chunk after the page is up; colours come from `--hero-ramp` in `globals.css` (one list per theme), and `.hero-glow` is the still fallback. Reduced motion gets a still frame.
 - `src/app/globals.css` — theme tokens for light and dark mode. Dark mode follows the system, and the toggle remembers the visitor's choice.
 - `public/cv/` — web copies of the CV, without the phone number.
+- `src/lib/metadata.ts` — titles, descriptions, canonical + hreflang links, Open Graph / Twitter cards, theme colour, and the home page's schema.org JSON-LD (Person, WebSite, ProfilePage). `src/app/sitemap.ts` and `robots.ts` build `/sitemap.xml` and `/robots.txt`; `src/app/icon.svg` and `apple-icon.png` are the icons.
+
+## Cover images
+
+Link previews use `public/og/<page>-<lang>.jpg` (`home`, and one per lab project slug): screenshots of each page's first screen, 1200 × 630, dark theme. Retake them whenever a hero changes — for example when a lab project goes live and its page stops saying "Coming soon".
+
+1. `npm run build`, then serve `out/` (e.g. `python3 -m http.server 4173 -d out`).
+2. In a Playwright/Chromium browser, open each page with viewport 1760 × 924, `deviceScaleFactor` 1200 / 1760, `colorScheme: "dark"`, scrollbars hidden and the mouse off the page.
+3. After load, add `in-view` to every `[data-reveal]` and `.words` element (the scroll reveal leaves lower items hidden), wait ~2 s, and save a JPEG (quality ~86) over the old file.
+
+Social sites cache previews by URL; after replacing an image, re-scrape the page (e.g. LinkedIn Post Inspector, Facebook Sharing Debugger) to refresh it.
 
 ## Notes
 

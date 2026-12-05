@@ -45,7 +45,8 @@ export type WayToWork = {
 };
 
 export type SiteContent = {
-  meta: { title: string; description: string };
+  /** Search results and link previews. `imageAlt` describes the hero screenshot used as the cover image. */
+  meta: { title: string; description: string; imageAlt: string };
   nav: {
     work: string;
     projects: string;
@@ -64,6 +65,8 @@ export type SiteContent = {
     status: string;
     pageEyebrow: string;
     comingSoonBody: string;
+    /** Alt text for a project page's cover image; "{title}" is replaced with the project title. */
+    coverAlt: string;
     plannedLabel: string;
     back: string;
     allWork: string;
@@ -143,6 +146,8 @@ const en: SiteContent = {
     title: "Thanaphant Phetcharat — Full Stack Developer",
     description:
       "Full stack developer with 5+ years building production web, mobile and backend systems in Go, Node.js, TypeScript, React, Vue and Flutter. Based in Chiang Mai, Thailand.",
+    imageAlt:
+      "The top of Thanaphant Phetcharat's site: the headline “I build web, mobile and backend systems that run in production.” beside illustrated screens of a video wall and a mobile app.",
   },
   nav: {
     work: "Work",
@@ -161,6 +166,7 @@ const en: SiteContent = {
     status: "Coming soon",
     pageEyebrow: "Lab project",
     comingSoonBody: "I'm building this demo now. Once it's live, this page will link to the demo and its source code on GitHub.",
+    coverAlt: "The page for the lab project “{title}”, with an illustrated screen of the demo.",
     plannedLabel: "What it will show",
     back: "Back to home",
     allWork: "See all work",
@@ -455,6 +461,8 @@ const th: SiteContent = {
     title: "ธนพันธ์ เพ็ชรรัตน์ — Full Stack Developer",
     description:
       "Full Stack Developer ประสบการณ์มากกว่า 5 ปี พัฒนาระบบที่ใช้งานจริงทั้งเว็บ แอปมือถือ และ backend ด้วย Go, Node.js, TypeScript, React, Vue และ Flutter อยู่ที่เชียงใหม่",
+    imageAlt:
+      "ส่วนบนของเว็บไซต์ธนพันธ์ เพ็ชรรัตน์: หัวข้อ “พัฒนาระบบเว็บ แอปมือถือ และ backend ที่ใช้งานจริง” คู่กับภาพจำลองหน้าจอ video wall และแอปมือถือ",
   },
   nav: {
     work: "ผลงาน",
@@ -473,6 +481,7 @@ const th: SiteContent = {
     status: "เร็วๆ นี้",
     pageEyebrow: "โปรเจกต์ Lab",
     comingSoonBody: "กำลังสร้าง demo นี้อยู่ เมื่อเปิดใช้งานแล้ว หน้านี้จะลิงก์ไปที่ demo และ source code บน GitHub",
+    coverAlt: "หน้าโปรเจกต์ lab “{title}” พร้อมภาพจำลองหน้าจอ demo",
     plannedLabel: "สิ่งที่ demo นี้จะแสดง",
     back: "กลับหน้าแรก",
     allWork: "ดูผลงานทั้งหมด",

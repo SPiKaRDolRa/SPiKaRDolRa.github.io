@@ -1295,6 +1295,12 @@ html[lang="th"] h1.display {
   animation-delay: var(--d, 0s);
 }
 
+/* Each space-separated word of a heading stays on one line. Thai has no spaces between words,
+   so without this the browser may break inside a chunk like "แอปมือถือ" (reduced motion / no JS). */
+.words .w {
+  display: inline-block;
+}
+
 /* Reveal-on-scroll and word-by-word headings. Only hidden when JS is running (html.js),
    so the content is always readable without it. */
 @media (prefers-reduced-motion: no-preference) {
