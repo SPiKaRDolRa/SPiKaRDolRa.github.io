@@ -31,7 +31,11 @@ export type Job = {
   org: string;
   mode: string;
   period: string;
-  points: string[];
+  /** One plain line on what the work was, shown under the company. */
+  summary: string;
+  /** Use `points` for one list, or `groups` when the job spans several projects. */
+  points?: string[];
+  groups?: { title: string; points: string[] }[];
 };
 
 export type WayToWork = {
@@ -133,8 +137,9 @@ const stack = ["Go", "Node.js", "TypeScript", "React", "Next.js", "Vue", "Nuxt",
 
 const skillGroups = {
   backend: ["Go", "gin", "gRPC", "Node.js", "Bun", "Express", "Fastify", "Hono", "ElysiaJS", "NestJS", "REST APIs", "WebSocket", "NATS JetStream", "Clean architecture"],
-  frontend: ["React", "Next.js", "Vue.js", "Nuxt", "TypeScript", "Tailwind CSS", "MUI", "Zustand", "TanStack Query", "Storybook", "Three.js", "PWA", "Core Web Vitals"],
+  frontend: ["React", "Next.js", "Vue.js", "Nuxt", "TypeScript", "Tailwind CSS", "MUI", "Ant Design", "shadcn/ui", "Zustand", "Pinia", "TanStack Query", "Storybook", "Three.js", "PWA", "Core Web Vitals"],
   mobile: ["Flutter", "Dart", "Riverpod", "iOS", "Android", "React Native"],
+  testing: ["Playwright", "Jest", "Vitest", "Flutter testing", "Go unit testing", "E2E testing", "Contract testing", "CI quality gates"],
   database: ["PostgreSQL", "MySQL", "Redis", "Firebase"],
   videoIot: ["WebRTC", "HLS", "CCTV / NVR / VMS", "Kafka", "InfluxDB", "Real-time dashboards"],
   devops: ["Docker", "Kubernetes", "CI/CD", "GitLab CI", "GitHub Actions", "nginx", "Google Cloud Run", "Cloudflare"],
@@ -396,10 +401,40 @@ const en: SiteContent = {
         org: "Thai software house · confidential government clients",
         mode: "Remote",
         period: "Jul 2026 – Dec 2026",
-        points: [
-          "Video management system: Go backend features, the web design system and the Flutter app as its primary engineer.",
-          "Integrated an AI video search engine into the web and mobile apps, from UX and permissions to production release.",
-          "Prototype lead for a case-tracking LINE Mini App.",
+        summary:
+          "Two government projects: a video management system for CCTV, built by a team of 5–7, and a LINE Mini App for a law-enforcement agency.",
+        groups: [
+          {
+            title: "Web app and backend",
+            points: [
+              "Set up the web app's design system (React, TypeScript): every screen shares one set of colours, spacing and type, components are documented in Storybook, and an automated test keeps them reusable in other projects.",
+              "Built backend features in Go and closed permission gaps — for example, users who could make themselves admin or see IoT data from other units.",
+              "Added a safe password reset (emails sent in the background, Redis limits on repeated requests) and closed a way around account lockout.",
+              "Connected an AI video search engine to the web and mobile apps, from screen design and permissions to release. Searches retry by themselves when the engine is busy, and a Go background job clears searches people leave behind.",
+            ],
+          },
+          {
+            title: "Mobile app (Flutter)",
+            points: [
+              "Owned the mobile app as the team's only Flutter engineer, writing most of the code and most of its 1,800+ automated tests.",
+              "Restructured the app in three days: one shared API client, Riverpod for state, strict code checks (124 warnings down to zero) and typed data models, which exposed three hidden data bugs.",
+              "Built security in from the start: nothing is left behind for the next person on a shared phone, login tokens never leave the server, and links open only approved pages — each backed by tests.",
+              "Made video smoother and faster: each stream now starts once instead of five times, screens stop redrawing when nothing changed, and app checks in CI dropped from 19 to under 8 minutes.",
+            ],
+          },
+          {
+            title: "LINE Mini App",
+            points: [
+              "Designed a LINE Mini App (LIFF, Messaging API) where citizens track their own cases and get a message when something changes. Delivered an 8-screen prototype, a PWA and the plan for the next phase.",
+            ],
+          },
+          {
+            title: "How the team worked",
+            points: [
+              "Worked spec-first with AI coding agents (Claude Code): wrote 21 design documents and 6 bug-fix specs linked to the code and Jira, and built the mobile team's agent toolkit (MCP server, custom skills, quality checks).",
+              "Helped set up the project's safety checks: work only counts as done once automated checks pass, and a commit hook stops secrets and Thai ID card numbers from entering the code.",
+            ],
+          },
         ],
       },
       {
@@ -407,10 +442,15 @@ const en: SiteContent = {
         org: "HYBIOT Co., Ltd.",
         mode: "Remote",
         period: "Jul 2025 – May 2026",
+        summary:
+          "A back-office platform for a large government organization that brings IoT data, live events and CCTV together in one place.",
         points: [
-          "Owned the browser side of a live CCTV video wall (React, WebRTC) and its real-time event layer.",
-          "Led the move from mixed UI libraries to one design system on MUI and Tailwind CSS.",
-          "Found and fixed a memory leak in long-running video walls.",
+          "Owned the browser side of the live CCTV video wall (React, WebRTC): a cap on how many streams play at once, lighter streams for small tiles, and a health status for every camera with careful reconnects.",
+          "Built the real-time event layer (Socket.IO, Zustand, TanStack Query), grouping updates so the screen stays smooth when many IoT events arrive at once.",
+          "Designed the event API with the backend team (Kafka, InfluxDB) so the screen catches up on events it missed while disconnected.",
+          "Led the move from a mix of UI libraries (Ant Design, MUI, styled-components, Tailwind) to one design system on MUI and Tailwind CSS, with shared design tokens and Storybook documentation.",
+          "Helped build a 3D digital twin (Three.js) that shows live device status and alarms on a model of the site.",
+          "Found and fixed a memory leak in video walls left open for long periods (WebRTC connections that never closed), and caught the same kind of bug in reviews as the team's regular code reviewer.",
         ],
       },
       {
@@ -418,10 +458,15 @@ const en: SiteContent = {
         org: "PDKM Co., Ltd.",
         mode: "",
         period: "Aug 2021 – Apr 2025",
+        summary: "Built and looked after the live landing pages and web front end of Daywork, a job board.",
         points: [
-          "Led the Nuxt 2 to Nuxt 3 migration of the Daywork product within three months.",
-          "Built a reusable Vue.js component library and improved Core Web Vitals.",
-          "Deployed to Google Cloud Run behind Cloudflare.",
+          "Led the upgrade from Nuxt 2 to Nuxt 3 in three months (Composition API, Pinia, Vite).",
+          "Built a library of reusable Vue.js components, so new features took less time to build.",
+          "Made pages load faster and improved Core Web Vitals (Lighthouse, PageSpeed Insights), with strong mobile scores.",
+          "Agreed API contracts with the backend team (Go, PostgreSQL) and deployed the front end to Google Cloud Run behind Cloudflare, working with DevOps on Docker and Kubernetes.",
+          "Brought older code up to current standards in an Agile/Scrum team with product owners, QA and marketing.",
+          "Improved SEO content with AI-assisted tools and tracked the results in Google Analytics and Search Console.",
+          "Freelance (2024): designed the UX/UI and a Figma design system for a large organization's HR platform.",
         ],
       },
     ],
@@ -434,6 +479,7 @@ const en: SiteContent = {
       { name: "Backend", items: skillGroups.backend },
       { name: "Frontend", items: skillGroups.frontend },
       { name: "Mobile", items: skillGroups.mobile },
+      { name: "Testing", items: skillGroups.testing },
       { name: "Database", items: skillGroups.database },
       { name: "Video and IoT", items: skillGroups.videoIot },
       { name: "DevOps", items: skillGroups.devops },
@@ -709,10 +755,40 @@ const th: SiteContent = {
         org: "Software house ในไทย · ลูกค้าภาครัฐ (ไม่เปิดเผยชื่อ)",
         mode: "Remote",
         period: "ก.ค. – ธ.ค. 2569",
-        points: [
-          "ระบบบริหารจัดการวิดีโอ: พัฒนาฟีเจอร์ backend ด้วย Go วาง design system ของเว็บ และเป็น engineer หลักของแอป Flutter",
-          "เชื่อมต่อ AI search engine สำหรับค้นหาวิดีโอเข้ากับเว็บและแอป ตั้งแต่ UX สิทธิ์การใช้งาน จนถึงการขึ้น production",
-          "Prototype Lead ของ LINE Mini App ติดตามคดี",
+        summary:
+          "2 โปรเจกต์ภาครัฐ: ระบบบริหารจัดการวิดีโอจากกล้องวงจรปิดที่ทีม 5–7 คนช่วยกันพัฒนา และ LINE Mini App สำหรับหน่วยงานบังคับใช้กฎหมาย",
+        groups: [
+          {
+            title: "เว็บและ backend",
+            points: [
+              "วาง design system ของเว็บ (React, TypeScript) ให้ทุกหน้าใช้สี ระยะ และตัวอักษรชุดเดียวกัน มี documentation ของ component ใน Storybook และมี automated test คอยดูให้ component หยิบไปใช้กับโปรเจกต์อื่นได้",
+              "พัฒนาฟีเจอร์ backend ด้วย Go และปิดช่องโหว่ด้านสิทธิ์ เช่น ผู้ใช้ตั้งตัวเองเป็น admin ได้ หรือเห็นข้อมูล IoT ของหน่วยงานอื่น",
+              "ทำระบบรีเซ็ตรหัสผ่านที่ปลอดภัย ส่งอีเมลอยู่เบื้องหลัง จำกัดการขอซ้ำด้วย Redis และปิดช่องที่ใช้เลี่ยงการล็อกบัญชี",
+              "เชื่อม AI ค้นหาวิดีโอเข้ากับเว็บและแอป ตั้งแต่ออกแบบหน้าจอ สิทธิ์การใช้งาน จนขึ้น production ถ้า engine ไม่ว่าง ระบบจะลองค้นหาใหม่เอง และมี background job (Go) คอยเคลียร์งานค้นหาที่ถูกทิ้งไว้",
+            ],
+          },
+          {
+            title: "แอปมือถือ (Flutter)",
+            points: [
+              "เป็นเจ้าของแอปมือถือในฐานะ Flutter engineer คนเดียวของทีม เขียนโค้ดส่วนใหญ่ และเขียนเทสต์ส่วนใหญ่จากทั้งหมดกว่า 1,800 เคส",
+              "ปรับโครงสร้างแอปใหม่ใน 3 วัน: รวม API client เหลือตัวเดียว ใช้ Riverpod จัดการ state เปิดการตรวจโค้ดแบบเข้มงวด (จาก 124 จุดเหลือ 0) และใช้ data model แบบ type-safe จนเจอบั๊กข้อมูลที่ซ่อนอยู่ 3 จุด",
+              "ใส่เรื่องความปลอดภัยไว้ตั้งแต่โครงสร้าง: ข้อมูลไม่ค้างให้คนถัดไปบนมือถือที่ใช้ร่วมกัน login token ไม่ออกนอก server และลิงก์ในแอปเปิดได้เฉพาะหน้าที่อนุญาต ทุกข้อมีเทสต์รองรับ",
+              "ทำให้วิดีโอลื่นและเร็วขึ้น: แต่ละ stream เริ่มเล่นครั้งเดียวจากเดิม 5 ครั้ง ตัดการวาดหน้าจอซ้ำที่ไม่จำเป็น และลดเวลา CI ของแอปจาก 19 นาทีเหลือไม่ถึง 8 นาที",
+            ],
+          },
+          {
+            title: "LINE Mini App",
+            points: [
+              "ออกแบบ LINE Mini App (LIFF, Messaging API) ให้ประชาชนติดตามคดีของตัวเอง และได้รับข้อความเมื่อคดีคืบหน้า ส่งมอบ prototype 8 หน้าจอ, PWA และแผนสถาปัตยกรรมของเฟสถัดไป",
+            ],
+          },
+          {
+            title: "วิธีทำงานในทีม",
+            points: [
+              "ทำงานแบบ spec-first กับ AI coding agent (Claude Code) เขียน design document 21 ฉบับ และ spec แก้บั๊ก 6 ฉบับที่โยงกับโค้ดและ Jira พร้อมทำ agent toolkit ให้ทีมมือถือ (MCP server, custom skills, quality checks)",
+              "ร่วมวางระบบป้องกันของโปรเจกต์: งานจะนับว่าเสร็จเมื่อผ่าน automated checks และมี commit hook กันไม่ให้ secret หรือเลขบัตรประชาชนหลุดเข้าไปในโค้ด",
+            ],
+          },
         ],
       },
       {
@@ -720,10 +796,14 @@ const th: SiteContent = {
         org: "HYBIOT Co., Ltd.",
         mode: "Remote",
         period: "ก.ค. 2568 – พ.ค. 2569",
+        summary: "ระบบหลังบ้านของหน่วยงานรัฐขนาดใหญ่ ที่รวมข้อมูล IoT, event แบบ real-time และภาพกล้องวงจรปิดแบบสดไว้ในที่เดียว",
         points: [
-          "รับผิดชอบฝั่ง browser ของ video wall กล้องวงจรปิดแบบสด (React, WebRTC) และส่วนรับ event แบบ real-time",
-          "นำทีมย้ายจาก UI library ที่ใช้ปนกันหลายตัวมาใช้ design system เดียวบน MUI และ Tailwind CSS",
-          "หาสาเหตุและแก้ memory leak ของ video wall ที่เปิดทิ้งไว้นาน",
+          "รับผิดชอบฝั่ง browser ของ video wall กล้องวงจรปิดแบบสด (React, WebRTC): จำกัดจำนวนภาพที่เล่นพร้อมกัน ใช้ภาพความละเอียดต่ำกับช่องเล็ก แสดงสถานะกล้องทุกตัว และคุมจังหวะการเชื่อมต่อใหม่",
+          "ทำส่วนรับ event แบบ real-time (Socket.IO, Zustand, TanStack Query) รวบการอัปเดตเป็นชุด หน้าจอจึงยังลื่นแม้ event จาก IoT เข้ามาพร้อมกันจำนวนมาก",
+          "ร่วมออกแบบ event API กับทีม backend (Kafka, InfluxDB) ให้หน้าจอดึง event ที่พลาดไปตอนหลุดการเชื่อมต่อกลับมาได้",
+          "นำทีมย้ายจาก UI library ที่ใช้ปนกัน (Ant Design, MUI, styled-components, Tailwind) มาใช้ design system เดียวบน MUI และ Tailwind CSS มี design token ชุดเดียวกันและ documentation ใน Storybook",
+          "ร่วมทำ digital twin 3 มิติ (Three.js) ที่แสดงสถานะอุปกรณ์และการแจ้งเตือนแบบสดบนโมเดลของพื้นที่",
+          "หาสาเหตุและแก้ memory leak ของ video wall ที่เปิดทิ้งไว้นาน (WebRTC connection ที่ไม่ถูกปิด) และในฐานะ code reviewer ประจำทีม ก็จับปัญหาแบบเดียวกันในโค้ดของเพื่อนร่วมทีมได้",
         ],
       },
       {
@@ -731,10 +811,15 @@ const th: SiteContent = {
         org: "PDKM Co., Ltd.",
         mode: "",
         period: "ส.ค. 2564 – เม.ย. 2568",
+        summary: "พัฒนาและดูแล landing page และหน้าเว็บของ Daywork แพลตฟอร์มหางานที่ใช้งานจริง",
         points: [
-          "นำการย้ายจาก Nuxt 2 ไป Nuxt 3 ของผลิตภัณฑ์ Daywork จนเสร็จภายใน 3 เดือน",
-          "สร้างชุด UI component ด้วย Vue.js และปรับ Core Web Vitals ให้ดีขึ้น",
-          "deploy ขึ้น Google Cloud Run ผ่าน Cloudflare",
+          "นำการอัปเกรดจาก Nuxt 2 เป็น Nuxt 3 จนเสร็จภายใน 3 เดือน (Composition API, Pinia, Vite)",
+          "สร้างชุด UI component ด้วย Vue.js ที่หยิบไปใช้ซ้ำได้ ทำฟีเจอร์ใหม่ได้เร็วขึ้น",
+          "ทำให้หน้าเว็บโหลดเร็วขึ้นและปรับ Core Web Vitals (Lighthouse, PageSpeed Insights) จนคะแนนบนมือถืออยู่ในเกณฑ์ดี",
+          "ตกลง API contract กับทีม backend (Go, PostgreSQL) และ deploy หน้าเว็บขึ้น Google Cloud Run ผ่าน Cloudflare โดยทำงานร่วมกับทีม DevOps เรื่อง Docker และ Kubernetes",
+          "ปรับโค้ดเก่าให้ได้มาตรฐานปัจจุบัน ทำงานแบบ Agile/Scrum ร่วมกับ Product Owner, QA และทีมการตลาด",
+          "ปรับเนื้อหา SEO ด้วยเครื่องมือ AI และติดตามผลใน Google Analytics และ Search Console",
+          "Freelance (2567): ออกแบบ UX/UI และ design system บน Figma ให้ระบบ HR ขององค์กรขนาดใหญ่",
         ],
       },
     ],
@@ -747,6 +832,7 @@ const th: SiteContent = {
       { name: "Backend", items: skillGroups.backend },
       { name: "Frontend", items: skillGroups.frontend },
       { name: "Mobile", items: skillGroups.mobile },
+      { name: "Testing", items: skillGroups.testing },
       { name: "ฐานข้อมูล", items: skillGroups.database },
       { name: "วิดีโอและ IoT", items: skillGroups.videoIot },
       { name: "DevOps", items: skillGroups.devops },

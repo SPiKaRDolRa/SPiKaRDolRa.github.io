@@ -322,6 +322,19 @@ function Ways({ c, lang }: { c: SiteContent; lang: Lang }) {
   );
 }
 
+function JobPoints({ points }: { points: string[] }) {
+  return (
+    <ul className="mt-4 max-w-3xl space-y-2.5 text-[1.05rem]">
+      {points.map((p) => (
+        <li key={p} className="flex gap-3">
+          <span aria-hidden className="mt-2.5 size-1 shrink-0 rounded-full bg-ink" />
+          <span>{p}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Experience({ c }: { c: SiteContent }) {
   return (
     <section aria-labelledby="experience" className={`${wrap} py-24 sm:py-32`}>
@@ -338,14 +351,14 @@ function Experience({ c }: { c: SiteContent }) {
             <div>
               <h3 className="text-2xl font-medium tracking-tight sm:text-3xl">{j.role}</h3>
               <p className="mt-1 text-muted">{j.org}</p>
-              <ul className="mt-5 space-y-2.5 text-[1.05rem]">
-                {j.points.map((p) => (
-                  <li key={p} className="flex gap-3">
-                    <span aria-hidden className="mt-2.5 size-1 shrink-0 rounded-full bg-ink" />
-                    <span>{p}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-4 max-w-3xl leading-relaxed text-muted">{j.summary}</p>
+              {j.points && <JobPoints points={j.points} />}
+              {j.groups?.map((g) => (
+                <div key={g.title} className="mt-7">
+                  <h4 className="eyebrow">{g.title}</h4>
+                  <JobPoints points={g.points} />
+                </div>
+              ))}
             </div>
           </li>
         ))}
