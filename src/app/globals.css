@@ -15,6 +15,9 @@
   --accent-ink: #0d0d0c;
   --amber: #b7791f;
   --live: #3f8f1c;
+  /* SPiKaR mark: lime S on an ink tile; dark mode flips it (see .dark). */
+  --logo-tile: #0d0d0c;
+  --logo-s: #c6f36c;
   /* Used by the architecture diagrams. */
   --brand: #2b2b28;
   --brand-2: #4a4a45;
@@ -37,6 +40,8 @@
   --line: #2b2b28;
   --amber: #f2b84b;
   --live: #c6f36c;
+  --logo-tile: #c6f36c;
+  --logo-s: #0d0d0c;
   --brand: #3d3d39;
   --brand-2: #2a2a27;
   --brand-3: #c6f36c;
@@ -378,8 +383,8 @@ html[lang="th"] h1.display {
 
 /* ---------- Site header (nav/SiteHeader.tsx) ----------
    Two states, driven by data attributes on .site-header:
-   · expanded (top of page): name + full menu with a Projects dropdown, language and theme.
-   · data-compact (scrolled): pinned, only two glass pills remain — the name and the Menu button.
+   · expanded (top of page): SPiKaR logo + full menu with a Projects dropdown, language and theme.
+   · data-compact (scrolled): pinned, only the logo and the Menu button remain, unframed and transparent.
    data-menu: the full-screen menu is open; the header takes the dark palette to sit on it. */
 :root {
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -402,6 +407,8 @@ html[lang="th"] h1.display {
     --muted: #a3a39c;
     --line: #2f2f2b;
     --live: #c6f36c;
+    --logo-tile: #c6f36c;
+    --logo-s: #0d0d0c;
   }
   .header-bar {
     display: flex;
@@ -414,71 +421,61 @@ html[lang="th"] h1.display {
     height: 4.25rem;
   }
 
-  /* Pills: invisible at the top, frosted glass once compact. */
+  /* The logo and the Menu button float with no frame, background or shadow in every state:
+     the header stays transparent over the page (chosen 2026-12-06). */
   .nav-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
     height: 2.75rem;
-    border: 1px solid transparent;
     border-radius: 999px;
     pointer-events: auto;
-    transition:
-      background-color 0.4s ease,
-      border-color 0.4s ease,
-      box-shadow 0.4s ease,
-      margin 0.5s var(--ease-out),
-      padding 0.5s var(--ease-out),
-      color 0.3s ease;
-  }
-  .site-header[data-compact="true"] .nav-pill,
-  .site-header[data-menu="true"] .nav-pill {
-    border-color: color-mix(in oklab, var(--ink) 12%, transparent);
-    background: color-mix(in oklab, var(--bg) 72%, transparent);
-    box-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.35);
-    -webkit-backdrop-filter: blur(16px) saturate(1.6);
-    backdrop-filter: blur(16px) saturate(1.6);
+    transition: color 0.3s ease;
   }
 
+  /* The logo sits flush with the page edge and keeps its place and size when the header compacts. */
   .brand {
-    margin-left: -1rem;
-    padding: 0 1rem;
-    font-size: 1.0625rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-  .site-header[data-compact="true"] .brand,
-  .site-header[data-menu="true"] .brand {
-    margin-left: 0;
-    padding: 0 1.1rem 0 0.9rem;
+    margin-left: -0.375rem;
+    padding: 0 0.375rem;
   }
   .brand:focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
-  /* A LIVE light grows in next to the name once the header tucks away. */
-  .brand-dot {
-    flex-shrink: 0;
-    width: 0;
-    height: 0.5rem;
-    margin-right: -0.6rem;
-    border-radius: 999px;
-    background: var(--live);
-    opacity: 0;
-    transform: scale(0.3);
-    transition:
-      width 0.45s var(--ease-out),
-      margin 0.45s var(--ease-out),
-      opacity 0.3s ease,
-      transform 0.45s var(--ease-out);
+
+  /* SPiKaR lockup (SiteLogo.tsx), 36px tall in every header state.
+     Tile and S swap colours in dark mode, like the favicon. */
+  .site-logo {
+    display: block;
+    height: 2.25rem;
+    width: auto;
+    aspect-ratio: 111.667 / 32;
+    overflow: visible;
   }
-  .site-header[data-compact="true"] .brand-dot,
-  .site-header[data-menu="true"] .brand-dot {
-    width: 0.5rem;
-    margin-right: 0;
-    opacity: 1;
-    transform: none;
-    animation: live-pulse 2.6s ease-out infinite;
+  .logo-tile {
+    fill: var(--logo-tile);
+  }
+  .logo-s {
+    fill: var(--logo-s);
+  }
+  .logo-ink {
+    fill: currentColor;
+  }
+  /* The diamond on the i is the LIVE light: a ring pulses out of it once the header tucks away. */
+  .logo-dot {
+    fill: var(--live);
+  }
+  .logo-dot-ring {
+    fill: none;
+    stroke: var(--live);
+    stroke-width: 0.7;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .site-header[data-compact="true"] .logo-dot-ring,
+  .site-header[data-menu="true"] .logo-dot-ring {
+    animation: logo-live 2.6s ease-out infinite;
   }
 
   .header-right {
@@ -574,29 +571,49 @@ html[lang="th"] h1.display {
     transform: rotate(180deg);
   }
 
-  /* Menu button: label flips Menu ↔ Close, the two lines cross into an X. */
+  /* Menu button: label flips Menu ↔ Close, the two lines cross into an X.
+     No frame: the round burger sits flush with the page's right edge; hover turns it lime. */
   .menu-btn {
     position: relative;
-    gap: 0.75rem;
-    padding: 0 0.375rem 0 1.1rem;
-    border-color: color-mix(in oklab, var(--ink) 22%, transparent);
+    gap: 0;
+    padding: 0 0 0 0.5rem;
     font-size: 0.95rem;
     font-weight: 500;
     cursor: pointer;
-  }
-  .site-header .menu-btn:hover {
-    border-color: color-mix(in oklab, var(--ink) 45%, transparent);
   }
   .menu-btn:focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 3px;
   }
+  /* The label stays tucked behind the burger and slides out on hover (mouse) or keyboard focus;
+     touch screens show only the round button. It is collapsed with max-width, not display:none,
+     so it still gives the button its name for screen readers. */
   .menu-label {
     display: inline-flex;
     flex-direction: column;
     height: 1.35em;
+    max-width: 0;
+    margin-right: 0;
     overflow: hidden;
     line-height: 1.35em;
+    white-space: nowrap;
+    opacity: 0;
+    transition:
+      max-width 0.45s var(--ease-out),
+      margin 0.45s var(--ease-out),
+      opacity 0.25s ease;
+  }
+  .menu-btn:focus-visible .menu-label {
+    max-width: 6rem;
+    margin-right: 0.75rem;
+    opacity: 1;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .menu-btn:hover .menu-label {
+      max-width: 6rem;
+      margin-right: 0.75rem;
+      opacity: 1;
+    }
   }
   .menu-label > span {
     transition: transform 0.5s var(--ease-out);
@@ -672,9 +689,7 @@ html[lang="th"] h1.display {
       right: 0;
       transform: translateY(-50%);
       transition:
-        background-color 0.4s ease,
-        border-color 0.4s ease,
-        box-shadow 0.4s ease,
+        color 0.3s ease,
         opacity 0.35s ease 0.12s,
         transform 0.5s var(--ease-out) 0.08s,
         visibility 0s;
@@ -972,13 +987,15 @@ html[lang="th"] h1.display {
   }
 }
 
-@keyframes live-pulse {
+@keyframes logo-live {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--live) 60%, transparent);
+    opacity: 0.75;
+    transform: scale(1);
   }
   70%,
   100% {
-    box-shadow: 0 0 0 7px transparent;
+    opacity: 0;
+    transform: scale(2.6);
   }
 }
 
@@ -989,7 +1006,7 @@ html[lang="th"] h1.display {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
-  .brand-dot,
+  .logo-dot-ring,
   .coming-dots i {
     animation: none !important;
   }

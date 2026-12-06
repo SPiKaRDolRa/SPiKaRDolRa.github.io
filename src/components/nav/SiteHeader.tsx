@@ -8,10 +8,11 @@ import { lockPage, unlockPage } from "../pageLock";
 import { ThemeToggle } from "../ThemeToggle";
 import type { HeaderProps } from "./headerProps";
 import { ProjectThumb } from "./ProjectThumb";
+import { SiteLogo } from "./SiteLogo";
 
 // The site header. Styles live under "Site header" in globals.css.
-//  · At the top of the page: name, the full menu (with a Projects dropdown card), language and theme.
-//  · Once the page scrolls: it stays pinned but tucks into two glass pills — the name and a Menu button.
+//  · At the top of the page: the SPiKaR logo, the full menu (with a Projects dropdown card), language and theme.
+//  · Once the page scrolls: it stays pinned and only the logo and a Menu button remain, floating with no frame.
 //  · Menu opens a full-screen panel (always the way in on phones): big numbered links, the lab
 //    projects and contact; the page behind is locked and inert until it closes.
 
@@ -165,9 +166,8 @@ export function SiteHeader({ name, brandHref, sections, projects, labels, alt, e
     <div ref={rootRef}>
       <header className="site-header" data-compact={compact} data-menu={menuOpen}>
         <div className={`${wrap} header-bar`}>
-          <a href={brandHref} className="brand nav-pill" onClick={() => menuOpen && leaveMenu()}>
-            <span aria-hidden className="brand-dot" />
-            <span className="whitespace-nowrap">{name}</span>
+          <a href={brandHref} className="brand nav-pill" aria-label={`SPiKaR — ${name}`} onClick={() => menuOpen && leaveMenu()}>
+            <SiteLogo />
           </a>
 
           <div className="header-right">
